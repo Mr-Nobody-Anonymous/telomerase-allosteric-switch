@@ -1,0 +1,22 @@
+[
+  {
+    "name": "C6_TPP1_mini_7TRE",
+    "ps": 10,
+    "n_frames": 2,
+    "ca_rmsd_mean_A": 3.41,
+    "ca_rmsd_max_A": 3.551,
+    "ca_rmsd_last_A": 3.551,
+    "final_E_kcal": -1860.78,
+    "wall_s": 709.0
+  },
+  {
+    "name": "C8_edited_fixed",
+    "ps": 10,
+    "n_frames": 2,
+    "ca_rmsd_mean_A": 2.837,
+    "ca_rmsd_max_A": 3.045,
+    "ca_rmsd_last_A": 3.045,
+    "final_E_kcal": -1527.54,
+    "wall_s": 541.0
+  }
+]

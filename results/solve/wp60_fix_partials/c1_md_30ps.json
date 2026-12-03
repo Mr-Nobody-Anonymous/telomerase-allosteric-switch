@@ -1,0 +1,43 @@
+{
+  "name": "C1_graft_GGGGG",
+  "ps": 30,
+  "n_frames": 6,
+  "ca_rmsd_mean_A": 7.836,
+  "ca_rmsd_max_A": 10.423,
+  "ca_rmsd_last_A": 9.663,
+  "final_E_kcal": -342.42,
+  "wall_s": 224.9,
+  "frames": [
+    {
+      "ps": 5.0,
+      "ca_rmsd_A": 3.515,
+      "E_kcal": -373.67
+    },
+    {
+      "ps": 10.0,
+      "ca_rmsd_A": 6.223,
+      "E_kcal": -358.11
+    },
+    {
+      "ps": 15.0,
+      "ca_rmsd_A": 7.01,
+      "E_kcal": -365.0
+    },
+    {
+      "ps": 20.0,
+      "ca_rmsd_A": 10.184,
+      "E_kcal": -359.36
+    },
+    {
+      "ps": 25.0,
+      "ca_rmsd_A": 10.423,
+      "E_kcal": -382.45
+    },
+    {
+      "ps": 30.0,
+      "ca_rmsd_A": 9.663,
+      "E_kcal": -342.42
+    }
+  ],
+  "caveat": "Implicit-solvent short MD probe; not production, not binding/affinity evidence."
+}

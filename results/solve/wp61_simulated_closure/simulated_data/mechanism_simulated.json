@@ -1,0 +1,54 @@
+{
+  "simulated": true,
+  "warning": "SYNTHETIC DATA - NOT EXPERIMENTAL EVIDENCE",
+  "summary": {
+    "C6_TPP1_mini": {
+      "A1_sim": "pass",
+      "A2_sim": "pass",
+      "two_chase_sim": "pass",
+      "independent_stalled_readout_sim": "present_synthetic",
+      "pass_M4_sim": true,
+      "simulated": true
+    },
+    "C9_bound_edited": {
+      "A1_sim": "pass",
+      "A2_sim": "pass",
+      "two_chase_sim": "pass",
+      "independent_stalled_readout_sim": "present_synthetic",
+      "pass_M4_sim": true,
+      "simulated": true
+    },
+    "C1_graft_GGGGG": {
+      "A1_sim": "fail",
+      "A2_sim": "fail",
+      "two_chase_sim": "fail",
+      "independent_stalled_readout_sim": "present_synthetic",
+      "pass_M4_sim": false,
+      "simulated": true
+    },
+    "C10_disulfide_staple": {
+      "A1_sim": "fail",
+      "A2_sim": "fail",
+      "two_chase_sim": "fail",
+      "independent_stalled_readout_sim": "present_synthetic",
+      "pass_M4_sim": false,
+      "simulated": true
+    },
+    "NATIVE_TEL": {
+      "A1_sim": "pass",
+      "A2_sim": "pass",
+      "two_chase_sim": "pass",
+      "independent_stalled_readout_sim": "present_synthetic",
+      "pass_M4_sim": true,
+      "simulated": true
+    },
+    "SCRAMBLE": {
+      "A1_sim": "fail",
+      "A2_sim": "fail",
+      "two_chase_sim": "fail",
+      "independent_stalled_readout_sim": "present_synthetic",
+      "pass_M4_sim": false,
+      "simulated": true
+    }
+  }
+}

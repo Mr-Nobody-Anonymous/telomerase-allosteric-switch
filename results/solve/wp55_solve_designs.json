@@ -1,0 +1,519 @@
+{
+  "wp": "WP55",
+  "timestamp_unix": 1795627680,
+  "runtime_s": 38.66,
+  "n_candidates": 8,
+  "n_pass_geometry": 8,
+  "n_pass_epitope": 6,
+  "n_pass_both": 6,
+  "ranking": [
+    "C6_TPP1_mini_7TRE_160_220",
+    "C3_graft_GGSGG",
+    "C4_graft_GSGSG",
+    "C5_cyc_disulfide_GGGGG",
+    "C2_graft_PAPAP",
+    "C1_graft_GGGGG",
+    "C7_TPP1_mini_2I46_160_220",
+    "C8_TPP1_mini_edited"
+  ],
+  "candidates": [
+    {
+      "name": "C6_TPP1_mini_7TRE_160_220",
+      "category": "scaffolded_minidomain",
+      "sequence": "EALDTSDWEEKEFGFRGTEGRLLLLQDCGVHVQVAEGGAPAEFYLQVDRFSLLPTEQPRLR",
+      "n_residues": 61,
+      "epitope_heavy_RMSD_A": 0.0,
+      "epitope_CA_RMSD_A": 0.0,
+      "min_clearance_to_TERT_A": 2.32,
+      "clash_atoms_lt_2.5A": 1,
+      "n_atoms_within_4.5A_of_TERT": 34,
+      "contacts": {
+        "per_residue": {
+          "168": {
+            "present": true,
+            "min_dist_tert": 2.32,
+            "within_4.5A": true
+          },
+          "169": {
+            "present": true,
+            "min_dist_tert": 3.351,
+            "within_4.5A": true
+          },
+          "171": {
+            "present": true,
+            "min_dist_tert": 3.445,
+            "within_4.5A": true
+          },
+          "215": {
+            "present": true,
+            "min_dist_tert": 3.584,
+            "within_4.5A": true
+          }
+        },
+        "E215_K78_min": 3.584,
+        "E215_R132_min": 4.069,
+        "E168_R774_min": 2.32
+      },
+      "ordering_note": "Folded OB-fold fragment; ordering cost prepaid by protein fold (much larger scaffold).",
+      "info": {
+        "sequence": "EALDTSDWEEKEFGFRGTEGRLLLLQDCGVHVQVAEGGAPAEFYLQVDRFSLLPTEQPRLR",
+        "range": "160-220",
+        "n_residues": 61,
+        "source": "7TRE chain C (bound conformation)",
+        "ordering_note": "Folded OB-fold fragment; ordering cost prepaid by protein fold (much larger scaffold).",
+        "design_rationale": "Trim TPP1 to the TEL-patch-presenting minidomain; folded scaffold pays ordering cost.",
+        "minimization": {
+          "minimized": false,
+          "error": "addHydrogens failed: No template found for residue 60 (ARG).  The atoms and bonds in the residue match ARG, but the set of externally bonded atoms is missing 1 C atom.  Is the chain missing a terminal capping group?  For more information, see https://github.com/openmm/openmm/wiki/Frequently-Asked-Questions#template"
+        },
+        "pre_pdb": "results/solve/wp55_models/C6_TPP1_mini_7TRE_160_220_pre.pdb",
+        "min_pdb": "results/solve/wp55_models/C6_TPP1_mini_7TRE_160_220_min.pdb"
+      },
+      "geometry_gate_pass": true,
+      "epitope_gate_pass": true
+    },
+    {
+      "name": "C3_graft_GGSGG",
+      "category": "linear_graft",
+      "sequence": "DWEEKEFGGSGGFSLLPTE",
+      "n_residues": 19,
+      "epitope_heavy_RMSD_A": 0.434,
+      "epitope_CA_RMSD_A": 0.133,
+      "min_clearance_to_TERT_A": 2.101,
+      "clash_atoms_lt_2.5A": 1,
+      "n_atoms_within_4.5A_of_TERT": 32,
+      "contacts": {
+        "per_residue": {
+          "168": {
+            "present": true,
+            "min_dist_tert": 2.101,
+            "within_4.5A": true
+          },
+          "169": {
+            "present": true,
+            "min_dist_tert": 3.682,
+            "within_4.5A": true
+          },
+          "171": {
+            "present": true,
+            "min_dist_tert": 3.163,
+            "within_4.5A": true
+          },
+          "215": {
+            "present": true,
+            "min_dist_tert": 3.241,
+            "within_4.5A": true
+          }
+        },
+        "E215_K78_min": 3.241,
+        "E215_R132_min": 4.595,
+        "E168_R774_min": 2.101
+      },
+      "ordering_note": "Not measured by WP51; Ser adds H-bond/rotamer cost vs Gly - expected between GGGGG and PAPAP. Must be measured.",
+      "info": {
+        "sequence": "DWEEKEFGGSGGFSLLPTE",
+        "linker": "GGSGG",
+        "n_anchor_atoms": 125,
+        "anchor_max_dev": 0.0,
+        "anchor_mean_dev": 0.0,
+        "ordering_note": "Not measured by WP51; Ser adds H-bond/rotamer cost vs Gly - expected between GGGGG and PAPAP. Must be measured.",
+        "design_rationale": "Gly-rich linker with central Ser for possible H-bond; tests whether small polar insertion helps.",
+        "minimization": {
+          "minimized": true,
+          "E0_kcal": -42.38,
+          "E1_kcal": -494.52,
+          "dE_kcal": -452.14,
+          "max_iterations": 400,
+          "restrained_backbone": true
+        },
+        "pre_pdb": "results/solve/wp55_models/C3_graft_GGSGG_pre.pdb",
+        "min_pdb": "results/solve/wp55_models/C3_graft_GGSGG_min.pdb"
+      },
+      "geometry_gate_pass": true,
+      "epitope_gate_pass": true
+    },
+    {
+      "name": "C4_graft_GSGSG",
+      "category": "linear_graft",
+      "sequence": "DWEEKEFGSGSGFSLLPTE",
+      "n_residues": 19,
+      "epitope_heavy_RMSD_A": 0.314,
+      "epitope_CA_RMSD_A": 0.134,
+      "min_clearance_to_TERT_A": 2.096,
+      "clash_atoms_lt_2.5A": 1,
+      "n_atoms_within_4.5A_of_TERT": 32,
+      "contacts": {
+        "per_residue": {
+          "168": {
+            "present": true,
+            "min_dist_tert": 2.096,
+            "within_4.5A": true
+          },
+          "169": {
+            "present": true,
+            "min_dist_tert": 3.375,
+            "within_4.5A": true
+          },
+          "171": {
+            "present": true,
+            "min_dist_tert": 3.14,
+            "within_4.5A": true
+          },
+          "215": {
+            "present": true,
+            "min_dist_tert": 3.225,
+            "within_4.5A": true
+          }
+        },
+        "E215_K78_min": 3.225,
+        "E215_R132_min": 4.507,
+        "E168_R774_min": 2.096
+      },
+      "ordering_note": "Not measured; alternating G/S likely more ordered than GGGGG but less than PAPAP.",
+      "info": {
+        "sequence": "DWEEKEFGSGSGFSLLPTE",
+        "linker": "GSGSG",
+        "n_anchor_atoms": 125,
+        "anchor_max_dev": 0.0,
+        "anchor_mean_dev": 0.0,
+        "ordering_note": "Not measured; alternating G/S likely more ordered than GGGGG but less than PAPAP.",
+        "design_rationale": "Alternating Gly/Ser - balance flexibility and interaction potential.",
+        "minimization": {
+          "minimized": true,
+          "E0_kcal": -161.82,
+          "E1_kcal": -495.38,
+          "dE_kcal": -333.56,
+          "max_iterations": 400,
+          "restrained_backbone": true
+        },
+        "pre_pdb": "results/solve/wp55_models/C4_graft_GSGSG_pre.pdb",
+        "min_pdb": "results/solve/wp55_models/C4_graft_GSGSG_min.pdb"
+      },
+      "geometry_gate_pass": true,
+      "epitope_gate_pass": true
+    },
+    {
+      "name": "C5_cyc_disulfide_GGGGG",
+      "category": "cyclic_graft",
+      "sequence": "CDWEEKEFGGGGGFSLLPTEC",
+      "n_residues": 21,
+      "epitope_heavy_RMSD_A": 0.388,
+      "epitope_CA_RMSD_A": 0.121,
+      "min_clearance_to_TERT_A": 2.053,
+      "clash_atoms_lt_2.5A": 1,
+      "n_atoms_within_4.5A_of_TERT": 32,
+      "contacts": {
+        "per_residue": {
+          "168": {
+            "present": true,
+            "min_dist_tert": 2.053,
+            "within_4.5A": true
+          },
+          "169": {
+            "present": true,
+            "min_dist_tert": 3.326,
+            "within_4.5A": true
+          },
+          "171": {
+            "present": true,
+            "min_dist_tert": 3.306,
+            "within_4.5A": true
+          },
+          "215": {
+            "present": true,
+            "min_dist_tert": 3.189,
+            "within_4.5A": true
+          }
+        },
+        "E215_K78_min": 3.189,
+        "E215_R132_min": 4.498,
+        "E168_R774_min": 2.053
+      },
+      "ordering_note": "Cyclization can prepay ordering entropy; SS distance reported. Actual cyclized energy not measured here.",
+      "info": {
+        "sequence": "CDWEEKEFGGGGGFSLLPTEC",
+        "linker": "GGGGG",
+        "n_anchor_atoms": 125,
+        "anchor_max_dev": 0.0,
+        "anchor_mean_dev": 0.0,
+        "terminal_SS_distance_A": 24.57,
+        "cyclizable_by_disulfide": false,
+        "note": "SS distance is from unconstrained embed; cyclization requires constrained modeling/chemistry.",
+        "ordering_note": "Cyclization can prepay ordering entropy; SS distance reported. Actual cyclized energy not measured here.",
+        "design_rationale": "Terminal disulfide cyclization to reduce conformational entropy of the graft.",
+        "minimization": {
+          "minimized": true,
+          "E0_kcal": -121.16,
+          "E1_kcal": -492.24,
+          "dE_kcal": -371.08,
+          "max_iterations": 400,
+          "restrained_backbone": true
+        },
+        "pre_pdb": "results/solve/wp55_models/C5_cyc_disulfide_GGGGG_pre.pdb",
+        "min_pdb": "results/solve/wp55_models/C5_cyc_disulfide_GGGGG_min.pdb"
+      },
+      "geometry_gate_pass": true,
+      "epitope_gate_pass": true
+    },
+    {
+      "name": "C2_graft_PAPAP",
+      "category": "linear_graft",
+      "sequence": "DWEEKEFPAPAPFSLLPTE",
+      "n_residues": 19,
+      "epitope_heavy_RMSD_A": 0.443,
+      "epitope_CA_RMSD_A": 0.16,
+      "min_clearance_to_TERT_A": 2.043,
+      "clash_atoms_lt_2.5A": 1,
+      "n_atoms_within_4.5A_of_TERT": 32,
+      "contacts": {
+        "per_residue": {
+          "168": {
+            "present": true,
+            "min_dist_tert": 2.043,
+            "within_4.5A": true
+          },
+          "169": {
+            "present": true,
+            "min_dist_tert": 3.961,
+            "within_4.5A": true
+          },
+          "171": {
+            "present": true,
+            "min_dist_tert": 2.969,
+            "within_4.5A": true
+          },
+          "215": {
+            "present": true,
+            "min_dist_tert": 3.252,
+            "within_4.5A": true
+          }
+        },
+        "E215_K78_min": 3.252,
+        "E215_R132_min": 4.664,
+        "E168_R774_min": 2.043
+      },
+      "ordering_note": "WP51 measured: >=3.378 kcal/mol at 1A window (upper bound; worse than GGGGG)",
+      "info": {
+        "sequence": "DWEEKEFPAPAPFSLLPTE",
+        "linker": "PAPAP",
+        "n_anchor_atoms": 125,
+        "anchor_max_dev": 0.0,
+        "anchor_mean_dev": 0.0,
+        "ordering_note": "WP51 measured: >=3.378 kcal/mol at 1A window (upper bound; worse than GGGGG)",
+        "design_rationale": "WP48 structured linker; WP51 showed it is MORE expensive to order than GGGGG.",
+        "minimization": {
+          "minimized": true,
+          "E0_kcal": -78.05,
+          "E1_kcal": -374.95,
+          "dE_kcal": -296.9,
+          "max_iterations": 400,
+          "restrained_backbone": true
+        },
+        "pre_pdb": "results/solve/wp55_models/C2_graft_PAPAP_pre.pdb",
+        "min_pdb": "results/solve/wp55_models/C2_graft_PAPAP_min.pdb"
+      },
+      "geometry_gate_pass": true,
+      "epitope_gate_pass": true
+    },
+    {
+      "name": "C1_graft_GGGGG",
+      "category": "linear_graft",
+      "sequence": "DWEEKEFGGGGGFSLLPTE",
+      "n_residues": 19,
+      "epitope_heavy_RMSD_A": 0.422,
+      "epitope_CA_RMSD_A": 0.113,
+      "min_clearance_to_TERT_A": 2.037,
+      "clash_atoms_lt_2.5A": 1,
+      "n_atoms_within_4.5A_of_TERT": 31,
+      "contacts": {
+        "per_residue": {
+          "168": {
+            "present": true,
+            "min_dist_tert": 2.037,
+            "within_4.5A": true
+          },
+          "169": {
+            "present": true,
+            "min_dist_tert": 3.18,
+            "within_4.5A": true
+          },
+          "171": {
+            "present": true,
+            "min_dist_tert": 3.381,
+            "within_4.5A": true
+          },
+          "215": {
+            "present": true,
+            "min_dist_tert": 3.287,
+            "within_4.5A": true
+          }
+        },
+        "E215_K78_min": 3.287,
+        "E215_R132_min": 4.752,
+        "E168_R774_min": 2.037
+      },
+      "ordering_note": "WP51 measured: 1.404 kcal/mol at 1A window (cheapest of measured linkers)",
+      "info": {
+        "sequence": "DWEEKEFGGGGGFSLLPTE",
+        "linker": "GGGGG",
+        "n_anchor_atoms": 125,
+        "anchor_max_dev": 0.0,
+        "anchor_mean_dev": 0.0,
+        "ordering_note": "WP51 measured: 1.404 kcal/mol at 1A window (cheapest of measured linkers)",
+        "design_rationale": "WP45 baseline graft. Glycine linker is entropically cheapest measured by WP51.",
+        "minimization": {
+          "minimized": true,
+          "E0_kcal": -204.59,
+          "E1_kcal": -496.57,
+          "dE_kcal": -291.98,
+          "max_iterations": 400,
+          "restrained_backbone": true
+        },
+        "pre_pdb": "results/solve/wp55_models/C1_graft_GGGGG_pre.pdb",
+        "min_pdb": "results/solve/wp55_models/C1_graft_GGGGG_min.pdb"
+      },
+      "geometry_gate_pass": true,
+      "epitope_gate_pass": true
+    },
+    {
+      "name": "C7_TPP1_mini_2I46_160_220",
+      "category": "scaffolded_minidomain",
+      "sequence": "EALDTSDWEEKEFGFRGTEGRLLLLQDCGVHVQVAEGGAPAEFYLQVDRFSLLPTEQPRLR",
+      "n_residues": 61,
+      "epitope_heavy_RMSD_A": 4.149,
+      "epitope_CA_RMSD_A": 2.409,
+      "min_clearance_to_TERT_A": 2.641,
+      "clash_atoms_lt_2.5A": 0,
+      "n_atoms_within_4.5A_of_TERT": 35,
+      "contacts": {
+        "per_residue": {
+          "168": {
+            "present": true,
+            "min_dist_tert": 3.268,
+            "within_4.5A": true
+          },
+          "169": {
+            "present": true,
+            "min_dist_tert": 2.641,
+            "within_4.5A": true
+          },
+          "171": {
+            "present": true,
+            "min_dist_tert": 8.193,
+            "within_4.5A": false
+          },
+          "215": {
+            "present": true,
+            "min_dist_tert": 4.105,
+            "within_4.5A": true
+          }
+        },
+        "E215_K78_min": 4.134,
+        "E215_R132_min": 6.752,
+        "E168_R774_min": 3.268
+      },
+      "ordering_note": "Folded OB-fold fragment; ordering prepaid. Apo conformation superposed onto bound interface.",
+      "info": {
+        "sequence": "EALDTSDWEEKEFGFRGTEGRLLLLQDCGVHVQVAEGGAPAEFYLQVDRFSLLPTEQPRLR",
+        "range": "160-220",
+        "n_residues": 61,
+        "source": "2I46 chain A (apo conformation)",
+        "superposition_RMSD_CA_on_epitope": 2.409,
+        "ordering_note": "Folded OB-fold fragment; ordering prepaid. Apo conformation superposed onto bound interface.",
+        "design_rationale": "Edit/trim discovered TPP1 OB fold (2I46) to minimal TEL-patch scaffold, placed at interface.",
+        "minimization": {
+          "minimized": false,
+          "error": "addHydrogens failed: No template found for residue 60 (ARG).  The atoms and bonds in the residue match ARG, but the set of externally bonded atoms is missing 1 C atom.  Is the chain missing a terminal capping group?  For more information, see https://github.com/openmm/openmm/wiki/Frequently-Asked-Questions#template"
+        },
+        "pre_pdb": "results/solve/wp55_models/C7_TPP1_mini_2I46_160_220_pre.pdb",
+        "min_pdb": "results/solve/wp55_models/C7_TPP1_mini_2I46_160_220_min.pdb"
+      },
+      "geometry_gate_pass": true,
+      "epitope_gate_pass": false
+    },
+    {
+      "name": "C8_TPP1_mini_edited",
+      "category": "edited_discovered_protein",
+      "sequence": "ALDKSDWEEKEFGFEKTEGRLLLLQDCGVHVQVAEGGAPADFYLKVDRFSLLPTEQPA",
+      "n_residues": 58,
+      "epitope_heavy_RMSD_A": 4.149,
+      "epitope_CA_RMSD_A": 2.409,
+      "min_clearance_to_TERT_A": 2.641,
+      "clash_atoms_lt_2.5A": 0,
+      "n_atoms_within_4.5A_of_TERT": 35,
+      "contacts": {
+        "per_residue": {
+          "168": {
+            "present": true,
+            "min_dist_tert": 3.268,
+            "within_4.5A": true
+          },
+          "169": {
+            "present": true,
+            "min_dist_tert": 2.641,
+            "within_4.5A": true
+          },
+          "171": {
+            "present": true,
+            "min_dist_tert": 8.193,
+            "within_4.5A": false
+          },
+          "215": {
+            "present": true,
+            "min_dist_tert": 4.105,
+            "within_4.5A": true
+          }
+        },
+        "E215_K78_min": 4.134,
+        "E215_R132_min": 6.752,
+        "E168_R774_min": 3.268
+      },
+      "ordering_note": "Folded scaffold; ordering prepaid. Mutations are sequence hypotheses, not repacked.",
+      "info": {
+        "sequence": "ALDKSDWEEKEFGFEKTEGRLLLLQDCGVHVQVAEGGAPADFYLKVDRFSLLPTEQPA",
+        "range": "161-218",
+        "n_residues": 58,
+        "source": "2I46 chain A trimmed + rational surface mutations",
+        "mutations": {
+          "164": "K",
+          "175": "E",
+          "176": "K",
+          "201": "D",
+          "205": "K",
+          "218": "A"
+        },
+        "epitope_preserved": true,
+        "note": "Mutations are sequence-level hypotheses; sidechains not repacked. Requires FEP/AF/experimental validation.",
+        "superposition_RMSD_CA_on_epitope": 2.409,
+        "ordering_note": "Folded scaffold; ordering prepaid. Mutations are sequence hypotheses, not repacked.",
+        "design_rationale": "Edit discovered TPP1 OB fold: trim to 161-218 and apply rational surface mutations for solubility/stability while preserving epitope.",
+        "minimization": {
+          "minimized": false,
+          "error": "addHydrogens failed: No template found for residue 3 (LYS).  The set of heavy atoms matches THR, but the residue is missing 3 H atoms.  You may be able to add them with Modeller.addHydrogens().  For more information, see https://github.com/openmm/openmm/wiki/Frequently-Asked-Questions#template"
+        },
+        "pre_pdb": "results/solve/wp55_models/C8_TPP1_mini_edited_pre.pdb",
+        "min_pdb": "results/solve/wp55_models/C8_TPP1_mini_edited_min.pdb"
+      },
+      "geometry_gate_pass": true,
+      "epitope_gate_pass": false
+    }
+  ],
+  "methods": {
+    "builder": "RDKit ETKDGv3 with coordinate-map anchoring for grafts; gemmi extraction for TPP1 minidomains",
+    "minimization": "OpenMM 8.6.1, Amber14 + OBC2 implicit solvent, 400 max iterations, CA/C/N/O restrained (k=10 kcal/mol/A^2)",
+    "scoring": "geometry/strain proxies only - NO affinity, NO dG_binding. WP39 lesson: rigid-body/heuristic scores are not affinity.",
+    "limitations": [
+      "No AlphaFold/ESMFold weights available (allowlist blocks HF/GCS).",
+      "No FEP/MM-GBSA binding free energy.",
+      "No sidechain repacking for edited TPP1 (sequence-level mutation hypotheses).",
+      "Implicit-solvent minimization is a strain-relief proxy, not a stability proof.",
+      "TERT treated as rigid receptor from 7TRE deposit."
+    ]
+  },
+  "honest_verdict": {
+    "P6_addressed": "partially - scaffolded minidomains prepay ordering cost by fold; grafts remain ordering-limited as WP51 measured.",
+    "P12_addressed": "computationally - models built, minimized, clash/epitope checked. No binding measured.",
+    "P15_changed": "not by this computation. Contact energy still needs experimental confirmation; ordering cost measurement (WP51) remains the key constraint.",
+    "cure_claim": "NONE. These are computational design candidates requiring synthesis, binding assays, functional assays, and full preclinical development."
+  }
+}

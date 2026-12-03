@@ -1,0 +1,74 @@
+name: reproduce
+
+# Two independent things are checked here, and they must not be confused:
+#
+#   job `provenance`  - re-derives the committed numbers and fails if the tree and
+#                       the code disagree. This is the reproducibility gate.
+#   job `simulated`   - runs the SYNTHETIC dry-run harness (simulated:true). It
+#                       proves the *code path* works. It is not evidence of
+#                       anything biological and it is not allowed to advance a
+#                       candidate; see results/solve/wp61_simulated_closure/.
+#
+# RDKit is pinned to 2025.3.5 on purpose. The WP39 reciprocity verdict is a
+# property of the RDKit build (2026.x flips the amide's slope sign and reverses
+# the published polarity conclusion), so an unpinned CI run would be reporting
+# different chemistry under the same document.
+
+on:
+  push:
+    branches: ["arena/f88d046f-telomerase-allosteric-switch", "main"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  provenance:
+    name: provenance gate (pinned env)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the pinned environment
+        run: |
+          python -m pip install --upgrade pip
+          pip install "rdkit==2025.3.5" biopython numpy scipy gemmi pandas \
+                      matplotlib sympy pytest requests
+      - name: Assert the RDKit pin actually took
+        run: python -c "import rdkit; print('rdkit', rdkit.__version__)"
+      - name: Validate frozen candidate inventory (checksums + lengths)
+        run: python scripts/validate_frozen_candidates.py
+      - name: Re-derive mechanism classification checks
+        run: python scripts/mechanism_classification_checks.py
+        # The script rewrites results/causality/classification_checks.json from
+        # the code. `git diff --exit-code` below is what makes that a gate.
+      - name: The committed tree must match what the code says
+        run: |
+          git diff --stat
+          git diff --exit-code -- \
+            results/causality/classification_checks.json \
+            results/solve/STATUS_LEDGER.md
+      - name: Full test suite
+        run: pytest -q
+
+  simulated:
+    name: simulated dry-run (SYNTHETIC, not evidence)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install "rdkit==2025.3.5" numpy scipy pandas matplotlib sympy pytest
+      - name: Run the simulated closure harness
+        run: python results/solve/wp61_simulated_closure/analysis/simulate_and_evaluate.py
+      - name: The harness must stay labelled simulated
+        run: |
+          grep -q '"simulated": *true' results/solve/wp61_simulated_closure/simulated_data/*.json
+      - name: Simulated-closure regression tests
+        run: |
+          pytest tests/test_wp61_simulated_closure.py tests/test_frozen_candidates.py \
+                 tests/test_mechanism_classification.py tests/test_paper_manuscript.py -q

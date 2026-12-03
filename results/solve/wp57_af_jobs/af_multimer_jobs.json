@@ -1,0 +1,83 @@
+{
+  "ten_len": 160,
+  "tert_len": 934,
+  "jobs": [
+    {
+      "job_name": "afm_C1_graft_GGGGG_vs_TEN1_200",
+      "target": "7TRE_A_TEN_1-200",
+      "candidate": "C1_graft_GGGGG",
+      "mode": "alphafold-multimer or colabfold",
+      "notes": "Provide candidate and TEN domain as separate chains; verify sequences before submission."
+    },
+    {
+      "job_name": "afm_C2_graft_PAPAP_vs_TEN1_200",
+      "target": "7TRE_A_TEN_1-200",
+      "candidate": "C2_graft_PAPAP",
+      "mode": "alphafold-multimer or colabfold",
+      "notes": "Provide candidate and TEN domain as separate chains; verify sequences before submission."
+    },
+    {
+      "job_name": "afm_C3_graft_GGSGG_vs_TEN1_200",
+      "target": "7TRE_A_TEN_1-200",
+      "candidate": "C3_graft_GGSGG",
+      "mode": "alphafold-multimer or colabfold",
+      "notes": "Provide candidate and TEN domain as separate chains; verify sequences before submission."
+    },
+    {
+      "job_name": "afm_C4_graft_GSGSG_vs_TEN1_200",
+      "target": "7TRE_A_TEN_1-200",
+      "candidate": "C4_graft_GSGSG",
+      "mode": "alphafold-multimer or colabfold",
+      "notes": "Provide candidate and TEN domain as separate chains; verify sequences before submission."
+    },
+    {
+      "job_name": "afm_C5_cyc_disulfide_GGGGG_vs_TEN1_200",
+      "target": "7TRE_A_TEN_1-200",
+      "candidate": "C5_cyc_disulfide_GGGGG",
+      "mode": "alphafold-multimer or colabfold",
+      "notes": "Provide candidate and TEN domain as separate chains; verify sequences before submission."
+    },
+    {
+      "job_name": "afm_C6_TPP1_mini_7TRE_160_220_vs_TEN1_200",
+      "target": "7TRE_A_TEN_1-200",
+      "candidate": "C6_TPP1_mini_7TRE_160_220",
+      "mode": "alphafold-multimer or colabfold",
+      "notes": "Provide candidate and TEN domain as separate chains; verify sequences before submission."
+    },
+    {
+      "job_name": "afm_C7_TPP1_mini_2I46_160_220_vs_TEN1_200",
+      "target": "7TRE_A_TEN_1-200",
+      "candidate": "C7_TPP1_mini_2I46_160_220",
+      "mode": "alphafold-multimer or colabfold",
+      "notes": "Provide candidate and TEN domain as separate chains; verify sequences before submission."
+    },
+    {
+      "job_name": "afm_C8_TPP1_mini_edited_vs_TEN1_200",
+      "target": "7TRE_A_TEN_1-200",
+      "candidate": "C8_TPP1_mini_edited",
+      "mode": "alphafold-multimer or colabfold",
+      "notes": "Provide candidate and TEN domain as separate chains; verify sequences before submission."
+    },
+    {
+      "job_name": "afm_NATIVE_TEL_positive_control_vs_TEN1_200",
+      "target": "7TRE_A_TEN_1-200",
+      "candidate": "NATIVE_TEL_positive_control",
+      "mode": "alphafold-multimer or colabfold",
+      "notes": "Provide candidate and TEN domain as separate chains; verify sequences before submission."
+    },
+    {
+      "job_name": "afm_SCRAMBLE_negative_control_vs_TEN1_200",
+      "target": "7TRE_A_TEN_1-200",
+      "candidate": "SCRAMBLE_negative_control",
+      "mode": "alphafold-multimer or colabfold",
+      "notes": "Provide candidate and TEN domain as separate chains; verify sequences before submission."
+    },
+    {
+      "job_name": "afm_C9_bound_edited_vs_TEN1_200",
+      "target": "7TRE_A_TEN_1-200",
+      "candidate": "C9_bound_edited",
+      "mode": "alphafold-multimer or colabfold",
+      "notes": "Bound-frame 7TRE 160-220 with T164K/Q205K; fixes C8 apo epitope mismatch (0.346A vs 7TRE). Screen only."
+    }
+  ]
+}

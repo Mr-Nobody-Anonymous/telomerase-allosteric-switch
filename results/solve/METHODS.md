@@ -178,7 +178,7 @@ test a document it is still writing. Its check lives in `tests/`.
 | `wp36_circularity` | **pass** — WP36 self-test: 34 passed, 0 failed |
 | `wp37_missing` | **pass** — WP37 self-test: 28 passed, 0 failed |
 | `wp38_archive` | **pass** — WP38 self-test: 85 passed, 0 failed |
-| `wp39_executable` | **pass** — WP39 self-test: 39 passed, 0 failed |
+| `wp39_executable` | **pass** — WP39 self-test: 41 passed, 0 failed |
 | `wp40_design_to_fifty` | **pass** — WP40 self-test: 45 passed, 0 failed |
 | `wp41_status_ledger` | **pass** — WP41 self-test: 46 passed, 0 failed |
 | `wp42_designs` | **pass** — WP42 self-test: 48 checks, 0 failed |
@@ -197,6 +197,23 @@ test a document it is still writing. Its check lives in `tests/`.
 | `wp52_interface` | **pass** — WP52 self-test: 19 checks, 0 failed |
 | `wp53_conformational_change` | **pass** — WP53 self-test: 22 checks, 0 failed |
 | `wp54_remaining` | **pass** — WP54 self-test: 24 checks, 0 failed |
+| `wp55_solve_designs` | **pass** — SELF-TEST OK |
+| `wp62_external_telodin` | **pass** — WP62 self-test: 39 passed, 0 failed |
+
+> **WP62 note.** `wp62_external_telodin.py` is the one generator in this table that
+> writes **no** measured number. It adds an external literature record (TELODIN) and
+> a per-gap matrix row to `results/solve/best_external_candidates/`, and re-renders
+> that folder's Markdown from its own JSON. It is listed here because the table is
+> "does the generator pass its own self-test", not "did it measure something".
+
+> **Caution for anyone regenerating this file.** Section 6 of this table is
+> produced by running each `--self-test` *in the environment you are in*, and
+> section 8 comes from `git log`. Both are environment-dependent: a missing RDKit
+> or OpenMM turns every dependent row red without anything being wrong with the
+> code, and a shallow clone or a fresh branch ref produces a one-row commit
+> history. Neither is a finding. Re-run
+> `bash scripts/setup_environment.sh` before believing the pass/fail column, and
+> do not commit a commit-history table shorter than the repository's real history.
 
 ## 10. Commit history of this branch
 

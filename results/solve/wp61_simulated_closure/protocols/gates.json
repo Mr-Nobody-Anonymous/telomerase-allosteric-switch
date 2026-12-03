@@ -1,0 +1,11 @@
+{
+  "simulated": false,
+  "description": "Predeclared gate thresholds for analysis code. Finalize/sign before real experiments.",
+  "gates": {
+    "G1_controls": {"native_tel_min_signal": 1.0, "scramble_max_signal": 0.2, "vehicle_max_signal": 0.1},
+    "M1_material": {"purity_min_pct": 95.0, "identity_match": true, "aggregation_max_pct": 10.0},
+    "M2_binding": {"kd_max_uM": 10.0, "specificity_fold_k78e": 5.0, "orthogonal_required": true},
+    "M3_function": {"stimulated_inhibition_min_pct": 30.0, "basal_inhibition_max_pct": 10.0},
+    "M4_mechanism": {"a1_expected": "pass", "a2_expected": "pass", "two_chase_expected": "pass"}
+  }
+}

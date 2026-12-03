@@ -1,0 +1,42 @@
+{
+  "simulated": true,
+  "warning": "SYNTHETIC DATA - NOT EXPERIMENTAL EVIDENCE",
+  "summary": {
+    "C6_TPP1_mini": {
+      "stimulated_inhibition_pct_sim": 55.66,
+      "basal_inhibition_pct_sim": 4.5,
+      "pass_M3_sim": true,
+      "simulated": true
+    },
+    "C9_bound_edited": {
+      "stimulated_inhibition_pct_sim": 51.54,
+      "basal_inhibition_pct_sim": 2.94,
+      "pass_M3_sim": true,
+      "simulated": true
+    },
+    "C1_graft_GGGGG": {
+      "stimulated_inhibition_pct_sim": 6.74,
+      "basal_inhibition_pct_sim": 3.3,
+      "pass_M3_sim": false,
+      "simulated": true
+    },
+    "C10_disulfide_staple": {
+      "stimulated_inhibition_pct_sim": 1.5,
+      "basal_inhibition_pct_sim": 3.64,
+      "pass_M3_sim": false,
+      "simulated": true
+    },
+    "NATIVE_TEL": {
+      "stimulated_inhibition_pct_sim": 60.0,
+      "basal_inhibition_pct_sim": 3.0,
+      "pass_M3_sim": true,
+      "simulated": true
+    },
+    "SCRAMBLE": {
+      "stimulated_inhibition_pct_sim": 2.0,
+      "basal_inhibition_pct_sim": 1.0,
+      "pass_M3_sim": false,
+      "simulated": true
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "simulated": true,
+  "warning": "SYNTHETIC DATA - NOT EXPERIMENTAL EVIDENCE",
+  "binding": {
+    "C6_TPP1_mini": {
+      "kd_uM_sim": 2.5,
+      "orthogonal_kd_uM_sim": 3.1,
+      "k78e_specificity_fold_sim": 8.0,
+      "pass_M2_sim": true,
+      "simulated": true
+    },
+    "C9_bound_edited": {
+      "kd_uM_sim": 1.8,
+      "orthogonal_kd_uM_sim": 2.2,
+      "k78e_specificity_fold_sim": 7.2,
+      "pass_M2_sim": true,
+      "simulated": true
+    },
+    "C1_graft_GGGGG": {
+      "kd_uM_sim": 25.0,
+      "orthogonal_kd_uM_sim": 30.0,
+      "k78e_specificity_fold_sim": 1.5,
+      "pass_M2_sim": false,
+      "simulated": true
+    },
+    "C10_disulfide_staple": {
+      "kd_uM_sim": 8.0,
+      "orthogonal_kd_uM_sim": 9.5,
+      "k78e_specificity_fold_sim": 3.5,
+      "pass_M2_sim": false,
+      "simulated": true
+    },
+    "NATIVE_TEL": {
+      "kd_uM_sim": 0.8,
+      "orthogonal_kd_uM_sim": 0.9,
+      "k78e_specificity_fold_sim": 10.0,
+      "pass_M2_sim": true,
+      "simulated": true
+    },
+    "SCRAMBLE": {
+      "kd_uM_sim": 200.0,
+      "orthogonal_kd_uM_sim": 250.0,
+      "k78e_specificity_fold_sim": 1.0,
+      "pass_M2_sim": false,
+      "simulated": true
+    }
+  },
+  "function": {
+    "C6_TPP1_mini": {
+      "stimulated_inhibition_pct_sim": 55.66,
+      "basal_inhibition_pct_sim": 4.5,
+      "pass_M3_sim": true,
+      "simulated": true
+    },
+    "C9_bound_edited": {
+      "stimulated_inhibition_pct_sim": 51.54,
+      "basal_inhibition_pct_sim": 2.94,
+      "pass_M3_sim": true,
+      "simulated": true
+    },
+    "C1_graft_GGGGG": {
+      "stimulated_inhibition_pct_sim": 6.74,
+      "basal_inhibition_pct_sim": 3.3,
+      "pass_M3_sim": false,
+      "simulated": true
+    },
+    "C10_disulfide_staple": {
+      "stimulated_inhibition_pct_sim": 1.5,
+      "basal_inhibition_pct_sim": 3.64,
+      "pass_M3_sim": false,
+      "simulated": true
+    },
+    "NATIVE_TEL": {
+      "stimulated_inhibition_pct_sim": 60.0,
+      "basal_inhibition_pct_sim": 3.0,
+      "pass_M3_sim": true,
+      "simulated": true
+    },
+    "SCRAMBLE": {
+      "stimulated_inhibition_pct_sim": 2.0,
+      "basal_inhibition_pct_sim": 1.0,
+      "pass_M3_sim": false,
+      "simulated": true
+    }
+  },
+  "mechanism": {
+    "C6_TPP1_mini": {
+      "A1_sim": "pass",
+      "A2_sim": "pass",
+      "two_chase_sim": "pass",
+      "independent_stalled_readout_sim": "present_synthetic",
+      "pass_M4_sim": true,
+      "simulated": true
+    },
+    "C9_bound_edited": {
+      "A1_sim": "pass",
+      "A2_sim": "pass",
+      "two_chase_sim": "pass",
+      "independent_stalled_readout_sim": "present_synthetic",
+      "pass_M4_sim": true,
+      "simulated": true
+    },
+    "C1_graft_GGGGG": {
+      "A1_sim": "fail",
+      "A2_sim": "fail",
+      "two_chase_sim": "fail",
+      "independent_stalled_readout_sim": "present_synthetic",
+      "pass_M4_sim": false,
+      "simulated": true
+    },
+    "C10_disulfide_staple": {
+      "A1_sim": "fail",
+      "A2_sim": "fail",
+      "two_chase_sim": "fail",
+      "independent_stalled_readout_sim": "present_synthetic",
+      "pass_M4_sim": false,
+      "simulated": true
+    },
+    "NATIVE_TEL": {
+      "A1_sim": "pass",
+      "A2_sim": "pass",
+      "two_chase_sim": "pass",
+      "independent_stalled_readout_sim": "present_synthetic",
+      "pass_M4_sim": true,
+      "simulated": true
+    },
+    "SCRAMBLE": {
+      "A1_sim": "fail",
+      "A2_sim": "fail",
+      "two_chase_sim": "fail",
+      "independent_stalled_readout_sim": "present_synthetic",
+      "pass_M4_sim": false,
+      "simulated": true
+    }
+  },
+  "gates": {
+    "C6_TPP1_mini": {
+      "G1": true,
+      "M1": true,
+      "M2": true,
+      "M3": true,
+      "M4": true,
+      "simulated": true,
+      "overall_sim": "ADVANCE_SIMULATED_ONLY"
+    },
+    "C9_bound_edited": {
+      "G1": true,
+      "M1": true,
+      "M2": true,
+      "M3": true,
+      "M4": true,
+      "simulated": true,
+      "overall_sim": "ADVANCE_SIMULATED_ONLY"
+    },
+    "C1_graft_GGGGG": {
+      "G1": true,
+      "M1": true,
+      "M2": false,
+      "M3": false,
+      "M4": false,
+      "simulated": true,
+      "overall_sim": "HOLD/STOP_SIMULATED"
+    },
+    "C10_disulfide_staple": {
+      "G1": true,
+      "M1": true,
+      "M2": false,
+      "M3": false,
+      "M4": false,
+      "simulated": true,
+      "overall_sim": "HOLD/STOP_SIMULATED"
+    },
+    "NATIVE_TEL": {
+      "G1": true,
+      "M1": true,
+      "M2": true,
+      "M3": true,
+      "M4": true,
+      "simulated": true,
+      "overall_sim": "ADVANCE_SIMULATED_ONLY"
+    },
+    "SCRAMBLE": {
+      "G1": true,
+      "M1": true,
+      "M2": false,
+      "M3": false,
+      "M4": false,
+      "simulated": true,
+      "overall_sim": "HOLD/STOP_SIMULATED"
+    }
+  }
+}

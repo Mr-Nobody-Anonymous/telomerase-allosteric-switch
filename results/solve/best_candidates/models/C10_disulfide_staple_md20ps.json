@@ -1,0 +1,11 @@
+{
+  "name": "C10_disulfide_staple",
+  "ps": 20,
+  "n_frames": 4,
+  "ca_rmsd_mean_A": 5.005,
+  "ca_rmsd_max_A": 6.029,
+  "ca_rmsd_last_A": 6.029,
+  "final_E_kcal": 165.8,
+  "wall_s": 7.9,
+  "caveat": "Implicit-solvent short MD probe; not production, not binding/affinity evidence."
+}

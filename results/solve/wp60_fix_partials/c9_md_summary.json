@@ -1,0 +1,10 @@
+{
+  "name": "C9_bound_edited",
+  "ps": 20,
+  "n_frames": 4,
+  "ca_rmsd_mean_A": 3.607,
+  "ca_rmsd_max_A": 4.67,
+  "ca_rmsd_last_A": 4.67,
+  "final_E_kcal": -1806.27,
+  "wall_s": 704.7
+}

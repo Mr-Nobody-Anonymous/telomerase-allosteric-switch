@@ -1,0 +1,25 @@
+# RETIRED 2026-11-25 - superseded by .github/workflows/reproduce.yml
+#
+# This file and reproduce.yml shared the same `on:` triggers. Two workflows
+# running the same synthetic harness on every push is a maintenance trap: they
+# drift, and a green tick from one hides a red from the other. Its jobs now live
+# in reproduce.yml as the `simulated` job, which additionally asserts the
+# simulated:true label on the data it produces.
+#
+# `workflow_dispatch` is kept so the retired name still resolves for anyone with
+# a bookmark; it does nothing but say so.
+
+name: simulated-closure-dry-run (retired)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  retired:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Point at the replacement
+        run: |
+          echo "This workflow was retired on 2026-11-25."
+          echo "Use .github/workflows/reproduce.yml (job: simulated)."
+          echo "Nothing was run; the synthetic harness itself is unchanged."

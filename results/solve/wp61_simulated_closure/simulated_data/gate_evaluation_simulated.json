@@ -1,0 +1,111 @@
+{
+  "simulated": true,
+  "warning": "SYNTHETIC GATE EVALUATION - NOT EXPERIMENTAL EVIDENCE",
+  "G1": {
+    "NATIVE_TEL_signal_sim": 1.1,
+    "SCRAMBLE_signal_sim": 0.05,
+    "vehicle_signal_sim": 0.02,
+    "simulated": true,
+    "pass_G1_sim": true
+  },
+  "M1": {
+    "C6_TPP1_mini": {
+      "purity_pct_sim": 98.0,
+      "identity_match_sim": true,
+      "aggregation_pct_sim": 2.0,
+      "pass_M1_sim": true,
+      "simulated": true
+    },
+    "C9_bound_edited": {
+      "purity_pct_sim": 98.0,
+      "identity_match_sim": true,
+      "aggregation_pct_sim": 2.0,
+      "pass_M1_sim": true,
+      "simulated": true
+    },
+    "C1_graft_GGGGG": {
+      "purity_pct_sim": 98.0,
+      "identity_match_sim": true,
+      "aggregation_pct_sim": 2.0,
+      "pass_M1_sim": true,
+      "simulated": true
+    },
+    "C10_disulfide_staple": {
+      "purity_pct_sim": 98.0,
+      "identity_match_sim": true,
+      "aggregation_pct_sim": 2.0,
+      "pass_M1_sim": true,
+      "simulated": true
+    },
+    "NATIVE_TEL": {
+      "purity_pct_sim": 98.0,
+      "identity_match_sim": true,
+      "aggregation_pct_sim": 2.0,
+      "pass_M1_sim": true,
+      "simulated": true
+    },
+    "SCRAMBLE": {
+      "purity_pct_sim": 98.0,
+      "identity_match_sim": true,
+      "aggregation_pct_sim": 2.0,
+      "pass_M1_sim": true,
+      "simulated": true
+    }
+  },
+  "decisions": {
+    "C6_TPP1_mini": {
+      "G1": true,
+      "M1": true,
+      "M2": true,
+      "M3": true,
+      "M4": true,
+      "simulated": true,
+      "overall_sim": "ADVANCE_SIMULATED_ONLY"
+    },
+    "C9_bound_edited": {
+      "G1": true,
+      "M1": true,
+      "M2": true,
+      "M3": true,
+      "M4": true,
+      "simulated": true,
+      "overall_sim": "ADVANCE_SIMULATED_ONLY"
+    },
+    "C1_graft_GGGGG": {
+      "G1": true,
+      "M1": true,
+      "M2": false,
+      "M3": false,
+      "M4": false,
+      "simulated": true,
+      "overall_sim": "HOLD/STOP_SIMULATED"
+    },
+    "C10_disulfide_staple": {
+      "G1": true,
+      "M1": true,
+      "M2": false,
+      "M3": false,
+      "M4": false,
+      "simulated": true,
+      "overall_sim": "HOLD/STOP_SIMULATED"
+    },
+    "NATIVE_TEL": {
+      "G1": true,
+      "M1": true,
+      "M2": true,
+      "M3": true,
+      "M4": true,
+      "simulated": true,
+      "overall_sim": "ADVANCE_SIMULATED_ONLY"
+    },
+    "SCRAMBLE": {
+      "G1": true,
+      "M1": true,
+      "M2": false,
+      "M3": false,
+      "M4": false,
+      "simulated": true,
+      "overall_sim": "HOLD/STOP_SIMULATED"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "C9_bound_edited",
+  "ps": 10,
+  "n_frames": 2,
+  "ca_rmsd_mean_A": 3.554,
+  "ca_rmsd_max_A": 3.822,
+  "ca_rmsd_last_A": 3.822,
+  "final_E_kcal": -1794.62,
+  "wall_s": 618.2,
+  "frames": [
+    {
+      "ps": 5.0,
+      "ca_rmsd_A": 3.286,
+      "E_kcal": -1806.59
+    },
+    {
+      "ps": 10.0,
+      "ca_rmsd_A": 3.822,
+      "E_kcal": -1794.62
+    }
+  ],
+  "caveat": "Implicit-solvent short MD probe; not production, not binding/affinity evidence."
+}

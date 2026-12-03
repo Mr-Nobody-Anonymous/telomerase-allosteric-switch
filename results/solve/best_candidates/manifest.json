@@ -1,0 +1,191 @@
+{
+  "simulated": false,
+  "warning": "Computational/procedural only. No synthesis, binding, function, mechanism, in vivo, clinical, or cure evidence.",
+  "candidates": [
+    {
+      "id": "C6_TPP1_mini_7TRE_160_220",
+      "rank": 1,
+      "class": "TPP1 minidomain (bound frame)",
+      "length_aa": 61,
+      "sequence": "EALDTSDWEEKEFGFRGTEGRLLLLQDCGVHVQVAEGGAPAEFYLQVDRFSLLPTEQPRLR",
+      "model": "models/C6_TPP1_mini_7TRE_160_220_min.pdb",
+      "source": "7TRE 160-220 bound frame",
+      "best_for": [
+        "P6",
+        "P12",
+        "P11",
+        "G4"
+      ],
+      "rationale": "Bound-frame minidomain; epitope geometry preserved relative to bound reference frame (0.0 \u00c5 in bound-frame comparison); strongest geometric P6 candidate.",
+      "caveats": "61-aa fragment; no expression/QC; no binding/function data; short MD is non-production probe only.",
+      "status": "COMPUTATIONAL_ONLY",
+      "sha256_16": "d7df4a285a9c4858"
+    },
+    {
+      "id": "C9_bound_edited",
+      "rank": 1,
+      "class": "TPP1 minidomain (bound-frame edit)",
+      "length_aa": 61,
+      "sequence": "EALDKSDWEEKEFGFRGTEGRLLLLQDCGVHVQVAEGGAPAEFYLKVDRFSLLPTEQPRLR",
+      "model": "models/C9_bound_edited_min.pdb",
+      "source": "7TRE 160-220 with T164K/Q205K",
+      "best_for": [
+        "P6",
+        "P12",
+        "P11",
+        "G4"
+      ],
+      "rationale": "Fixes C8 apo epitope mismatch (0.346 \u00c5 vs 7TRE, n=13); 2.4 \u00c5 clearance, 1 clash <2.5 \u00c5; in AF job package; 20 ps MD mean/max 3.607/4.670 \u00c5 (caveated).",
+      "caveats": "Edits unvalidated; no expression/QC; no binding/function data; may compete with endogenous TPP1.",
+      "status": "COMPUTATIONAL_ONLY",
+      "sha256_16": "be7d5bc2167caab8"
+    },
+    {
+      "id": "C1_graft_GGGGG",
+      "rank": 2,
+      "class": "Linear graft peptide",
+      "length_aa": 19,
+      "sequence": "DWEEKEFGGGGGFSLLPTE",
+      "model": "models/C1_graft_GGGGG_min.pdb",
+      "source": "WP45 baseline graft",
+      "best_for": [
+        "P6",
+        "P12",
+        "P11"
+      ],
+      "rationale": "Simple, cheap synthesis candidate; best measured ordering graft among simple grafts in prior WPs; useful comparison/control-like graft.",
+      "caveats": "30 ps implicit-solvent MD shows large drift (9.66 \u00c5 last) - ordering/holding risk; no binding data.",
+      "status": "COMPUTATIONAL_ONLY",
+      "sha256_16": "9b33f90209be3bf8"
+    },
+    {
+      "id": "C10_disulfide_staple",
+      "rank": 2,
+      "class": "Disulfide-stapled graft (i,i+4)",
+      "length_aa": 19,
+      "sequence": "DWEEKEFCGGCGFSLLPTE",
+      "model": "models/C10_disulfide_staple_min.pdb",
+      "source": "C1 graft with G301C/G305C (i,i+4) disulfide staple",
+      "best_for": [
+        "P6",
+        "P12",
+        "P11"
+      ],
+      "rationale": "Designed to improve C1 holding/ordering by i,i+4 disulfide staple on non-interface linker; 20ps MD mean/max/last 5.005/6.029/6.029 A (better than C1 9.66 A last at 30ps, but still drifts).",
+      "caveats": "Computational model only; disulfide stability/redox sensitivity untested; simulated gate failed specificity (synthetic); no binding/function data.",
+      "status": "COMPUTATIONAL_ONLY",
+      "sha256_16": "8725b7b0cf2b3883"
+    },
+    {
+      "id": "C5_cyc_disulfide_GGGGG",
+      "rank": 3,
+      "class": "Cyclic graft hypothesis",
+      "length_aa": 21,
+      "sequence": "CDWEEKEFGGGGGFSLLPTEC",
+      "model": "models/C5_cyc_disulfide_GGGGG_min.pdb",
+      "source": "WP55 cyclization hypothesis",
+      "best_for": [
+        "P6"
+      ],
+      "rationale": "Cyclization hypothesis to reduce ordering cost; retained as design hypothesis.",
+      "caveats": "Disulfide/CYX chemistry NOT validated (Amber templating failed; RDKit embed only). Do not treat as validated cyclic candidate.",
+      "status": "CHEMISTRY_UNVALIDATED",
+      "sha256_16": "cb05a5f48d1252d5"
+    },
+    {
+      "id": "NATIVE_TEL_positive_control",
+      "rank": "control",
+      "class": "Positive control peptide",
+      "length_aa": 58,
+      "sequence": "DWEEKEFGTLGGRGKEATPTWAKLLVQQHGVSRQVAEGAGAPAEFYLQVDRFSLLPTE",
+      "model": null,
+      "source": "TPP1 166-215 native (control)",
+      "best_for": [
+        "G1",
+        "P12",
+        "P11",
+        "P13"
+      ],
+      "rationale": "Required positive control; assay invalid if it fails predeclared criterion.",
+      "caveats": "Not a therapeutic candidate; control identity/QC required.",
+      "status": "CONTROL_NOT_TESTED",
+      "sha256_16": "34fd461356f4e282"
+    },
+    {
+      "id": "SCRAMBLE_negative_control",
+      "rank": "control",
+      "class": "Negative control peptide",
+      "length_aa": 19,
+      "sequence": "EEWDFKEGGGGGFSLPTEL",
+      "model": null,
+      "source": "Composition-matched scramble",
+      "best_for": [
+        "G1",
+        "P12",
+        "P11"
+      ],
+      "rationale": "Required negative/specificity control.",
+      "caveats": "Not a therapeutic candidate; control identity/QC required.",
+      "status": "CONTROL_NOT_TESTED",
+      "sha256_16": "7034e8dab6617746"
+    }
+  ],
+  "gap_mapping": {
+    "P6": [
+      "C6_TPP1_mini_7TRE_160_220",
+      "C9_bound_edited",
+      "C1_graft_GGGGG",
+      "C10_disulfide_staple (improved over C1, still partial)",
+      "C5_cyc_disulfide_GGGGG (chemistry unvalidated)"
+    ],
+    "P11": [
+      "C6_TPP1_mini_7TRE_160_220",
+      "C9_bound_edited",
+      "C1_graft_GGGGG",
+      "C10_disulfide_staple",
+      "NATIVE_TEL",
+      "SCRAMBLE"
+    ],
+    "P12": [
+      "C6_TPP1_mini_7TRE_160_220",
+      "C9_bound_edited",
+      "C1_graft_GGGGG",
+      "C10_disulfide_staple",
+      "NATIVE_TEL",
+      "SCRAMBLE",
+      "K78E/R132E specificity panel (assay-specific)"
+    ],
+    "P13": [
+      "NATIVE_TEL",
+      "SCRAMBLE",
+      "assay-specific mechanism controls; A1/A2/two-chase protocol"
+    ],
+    "P15": [
+      "No validated TEL-patch orthosteric small molecule found; modality-open. C6/C9/C1 are unvalidated screening candidates only."
+    ],
+    "G1": [
+      "NATIVE_TEL",
+      "SCRAMBLE",
+      "vehicle/buffer/assay controls"
+    ],
+    "G2": [
+      "A1/A2 preregistered falsification tests"
+    ],
+    "G4": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5(unvalidated)",
+      "C6",
+      "C7",
+      "C8(deprioritized)",
+      "C9",
+      "NATIVE_TEL",
+      "SCRAMBLE"
+    ],
+    "G5": [
+      "Signed prereg, blinded execution, independent replication, raw data deposition"
+    ]
+  }
+}

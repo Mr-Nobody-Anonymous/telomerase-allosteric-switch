@@ -60,7 +60,10 @@
 | `wp52_interface` | wp52_interface.json/.csv, WP52_INTERFACE.md | yes |
 | `wp53_conformational_change` | wp53_conformational_change.json/.csv, WP53_CONFORMATIONAL_CHANGE.md | yes |
 | `wp54_remaining` | wp54_remaining.json/.csv, WP54_REMAINING.md | yes |
+| `wp55_solve_designs` | — | yes |
+| `wp57_ordering_quick` | — | no |
 | `wp5_decisive_experiment` | — | no |
+| `wp62_external_telodin` | — | yes |
 | `wp6_mutant_panel` | — | no |
 | `wp7_entry_independence` | — | no |
 | `wp8_dna_polarity` | — | no |
@@ -113,6 +116,8 @@
 | `wp52_interface.json` | machine-readable output of its generator |
 | `wp53_conformational_change.json` | machine-readable output of its generator |
 | `wp54_remaining.json` | machine-readable output of its generator |
+| `wp55_solve_designs.json` | machine-readable output of its generator |
+| `wp57_ordering_quick.quick.json` | machine-readable output of its generator |
 
 ## Infrastructure
 

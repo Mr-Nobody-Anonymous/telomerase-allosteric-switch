@@ -1,0 +1,7 @@
+{
+  "epitope_rmsd_2i46_vs_7TRE_A": 2.481,
+  "ob90_220_rmsd_2i46_vs_7TRE_A": 2.042,
+  "c8_fixed_epitope_rmsd_vs_7TRE_A": 2.574,
+  "n_epitope": 13,
+  "note": "C8_fixed renumbered 1-58 mapped to 161-218. Apo 2I46 and C8_fixed both show ~2.5A epitope deviation from bound 7TRE, confirming P6 conformation problem."
+}

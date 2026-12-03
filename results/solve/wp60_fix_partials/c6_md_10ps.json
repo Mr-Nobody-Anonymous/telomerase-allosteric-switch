@@ -1,0 +1,23 @@
+{
+  "name": "C6_TPP1_mini",
+  "ps": 10,
+  "n_frames": 2,
+  "ca_rmsd_mean_A": 3.984,
+  "ca_rmsd_max_A": 5.265,
+  "ca_rmsd_last_A": 5.265,
+  "final_E_kcal": -1861.87,
+  "wall_s": 588.9,
+  "frames": [
+    {
+      "ps": 5.0,
+      "ca_rmsd_A": 2.704,
+      "E_kcal": -1840.88
+    },
+    {
+      "ps": 10.0,
+      "ca_rmsd_A": 5.265,
+      "E_kcal": -1861.87
+    }
+  ],
+  "caveat": "Implicit-solvent short MD probe; not production, not binding/affinity evidence."
+}

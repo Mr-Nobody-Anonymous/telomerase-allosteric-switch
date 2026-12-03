@@ -75,7 +75,7 @@
     {
       "script": "wp39_executable",
       "passed": true,
-      "result": "WP39 self-test: 39 passed, 0 failed",
+      "result": "WP39 self-test: 41 passed, 0 failed",
       "exit": 0
     },
     {
@@ -185,130 +185,27 @@
       "passed": true,
       "result": "WP54 self-test: 24 checks, 0 failed",
       "exit": 0
+    },
+    {
+      "script": "wp55_solve_designs",
+      "passed": true,
+      "result": "SELF-TEST OK",
+      "exit": 0
+    },
+    {
+      "script": "wp62_external_telodin",
+      "passed": true,
+      "result": "WP62 self-test: 39 passed, 0 failed",
+      "exit": 0
     }
   ],
-  "n_self_tests": 30,
-  "n_self_tests_passing": 30,
+  "n_self_tests": 32,
+  "n_self_tests_passing": 32,
   "git_log": [
     [
-      "d2942ae",
+      "b1eeb73",
       "2026-11-24",
-      "WP51: the flat-bottom restraint had inverted walls - a 14 A harmonic well, not a flat bottom"
-    ],
-    [
-      "d15595d",
-      "2026-11-24",
-      "WP51: drop the superseded stage-1 JSON (single-build artefact) before the corrected run lands"
-    ],
-    [
-      "b4524fe",
-      "2026-11-24",
-      "WP51b: the verdict must match its own numbers (between-start spread vs within-run)"
-    ],
-    [
-      "8662df0",
-      "2026-11-24",
-      "WP51b: the sampler is not trapped - WP51 stage 1 was, because every linker was built from one seed"
-    ],
-    [
-      "2c89f81",
-      "2026-11-24",
-      "WP51: the quick-run guard read a key the checkpoint never set"
-    ],
-    [
-      "306874d",
-      "2026-11-24",
-      "WP51: fix the marker the retraction register checks for, and keep toy runs out of quotable artefacts"
-    ],
-    [
-      "4368439",
-      "2026-11-24",
-      "WP52-WP54: the interface, the mechanism, and the last three"
-    ],
-    [
-      "5b63101",
-      "2026-11-24",
-      "probe: does GitHub Actions run for this repo"
-    ],
-    [
-      "728737a",
-      "2026-11-24",
-      "WP50: the three PARTIAL items, attacked by other means"
-    ],
-    [
-      "5b4166c",
-      "2026-11-24",
-      "WP49: write it all down - four generated master documents"
-    ],
-    [
-      "c63548d",
-      "2026-11-24",
-      "WP48: a new design per failure, four isolated agents, and a critic"
-    ],
-    [
-      "9916cb2",
-      "2026-11-23",
-      "WP47: P6 gets a real crosslink, P10 is proven unfixable as framed"
-    ],
-    [
-      "7e4af73",
-      "2026-11-23",
-      "WP46: closure ledger - no, and here is exactly what is left"
-    ],
-    [
-      "6cd6832",
-      "2026-11-23",
-      "WP45: solve that site, and correct the premise that made it look unsolvable"
-    ],
-    [
-      "79c3a88",
-      "2026-11-23",
-      "WP44: one module per site, merged, and the merge stress-tested"
-    ],
-    [
-      "7651ca7",
-      "2026-11-23",
-      "WP43: test all ten designs, and separate the three success rates"
-    ],
-    [
-      "55e4078",
-      "2026-11-23",
-      "WP42: design new molecules and new proteins for the TEL patch"
-    ],
-    [
-      "9fdab63",
-      "2026-11-23",
-      "Merge remote-tracking branch 'origin/arena/7b6ab982-telomerase-allosteric-switch' into arena/7b6ab982-telomerase-allosteric-switch"
-    ],
-    [
-      "1f976b6",
-      "2026-11-23",
-      "Resolve the contradicting test and the uncertain claims"
-    ],
-    [
-      "ae92678",
-      "2026-11-21",
-      "Ledger: add CLM-025 to CLM-029 from the no-lab audit"
-    ],
-    [
-      "61c2432",
-      "2026-11-21",
-      "Merge remote-tracking branch 'origin/arena/7b6ab982-telomerase-allosteric-switch' into arena/7b6ab982-telomerase-allosteric-switch Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>"
-    ],
-    [
-      "0483471",
-      "2026-11-21",
-      "Ledger: add CLM-025 to CLM-029 from the no-lab audit"
-    ],
-    [
-      "1440d2e",
-      "2026-11-21",
-      "No-lab audit: K757 geometry, panel re-analysis, power, mixture recovery"
-    ],
-    [
-      "29c3d79",
-      "2026-11-19",
-      "Merge pull request #12 from Mr-Nobody-Anonymous/arena/86583e69-telomerase-allosteric-switch"
+      "README: retire the stale 522-passed line"
     ]
   ],
   "ledger_tally": {
@@ -320,7 +217,7 @@
   "n_retractions": 32,
   "summary": {
     "n_documents": 4,
-    "n_scripts_with_self_test": 30,
+    "n_scripts_with_self_test": 32,
     "all_self_tests_pass": true,
     "n_retractions": 32,
     "nothing_synthesised": true

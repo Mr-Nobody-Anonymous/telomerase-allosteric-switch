@@ -1,0 +1,849 @@
+{
+  "warning": "COMPUTATIONAL/REFERENCE ONLY. SIMULATED scores are synthetic. No experimental evidence.",
+  "internal": [
+    {
+      "id": "C6_TPP1_mini_7TRE_160_220",
+      "type": "internal",
+      "status": "COMPUTATIONAL_ONLY",
+      "P6": {
+        "score": "PASS_COMPUTATIONAL",
+        "evidence": [
+          "bound-frame reference geometry",
+          "10ps MD probe",
+          "AF job ready"
+        ],
+        "caveat": "no physical material/binding"
+      },
+      "P12": {
+        "score": "PASS_SIMULATED",
+        "evidence": [
+          "kd_sim=2.5uM",
+          "orth_sim=3.1uM",
+          "K78E_fold_sim=8.0"
+        ],
+        "caveat": "SYNTHETIC DATA - no real binding"
+      },
+      "P11": {
+        "score": "PASS_SIMULATED",
+        "evidence": [
+          "stim_inhib_sim=53.55%",
+          "basal_sim=4.38%"
+        ],
+        "caveat": "SYNTHETIC DATA - no real function"
+      },
+      "P13": {
+        "score": "PASS_SIMULATED",
+        "evidence": [
+          "A1=pass",
+          "A2=pass",
+          "two_chase=pass"
+        ],
+        "caveat": "SYNTHETIC DATA - no real mechanism"
+      },
+      "P15": {
+        "score": "NOT_SOLVED",
+        "evidence": [
+          "no validated therapeutic evidence"
+        ],
+        "caveat": "screening candidate only; no drug/cure claim"
+      },
+      "G1": {
+        "score": "PASS_SIMULATED",
+        "evidence": [
+          "NATIVE_TEL/SCRAMBLE controls defined"
+        ],
+        "caveat": "control execution not done in lab"
+      },
+      "G2": {
+        "score": "PROTOCOL_READY",
+        "evidence": [
+          "A1/A2 predeclared in WP57"
+        ],
+        "caveat": "not executed"
+      },
+      "G4": {
+        "score": "PARTIAL_COMPUTATIONAL",
+        "evidence": [
+          "sequence defined",
+          "checksum frozen",
+          "AF job ready"
+        ],
+        "caveat": "no physical material/QC/SAR"
+      },
+      "G5": {
+        "score": "PARTIAL_PROCESS",
+        "evidence": [
+          "prereg template",
+          "CI dry-run workflow"
+        ],
+        "caveat": "no signed prereg, no replication, no deposition"
+      },
+      "real_experimental": "NOT_TESTED"
+    },
+    {
+      "id": "C9_bound_edited",
+      "type": "internal",
+      "status": "COMPUTATIONAL_ONLY",
+      "P6": {
+        "score": "PASS_COMPUTATIONAL",
+        "evidence": [
+          "epitope RMSD 0.346A vs 7TRE",
+          "clearance 2.4A",
+          "1 clash <2.5A",
+          "20ps MD probe",
+          "AF job ready"
+        ],
+        "caveat": "no physical material/binding"
+      },
+      "P12": {
+        "score": "PASS_SIMULATED",
+        "evidence": [
+          "kd_sim=1.8uM",
+          "orth_sim=2.2uM",
+          "K78E_fold_sim=7.2"
+        ],
+        "caveat": "SYNTHETIC DATA - no real binding"
+      },
+      "P11": {
+        "score": "PASS_SIMULATED",
+        "evidence": [
+          "stim_inhib_sim=53.42%",
+          "basal_sim=4.01%"
+        ],
+        "caveat": "SYNTHETIC DATA - no real function"
+      },
+      "P13": {
+        "score": "PASS_SIMULATED",
+        "evidence": [
+          "A1=pass",
+          "A2=pass",
+          "two_chase=pass"
+        ],
+        "caveat": "SYNTHETIC DATA - no real mechanism"
+      },
+      "P15": {
+        "score": "NOT_SOLVED",
+        "evidence": [
+          "no validated therapeutic evidence"
+        ],
+        "caveat": "screening candidate only; no drug/cure claim"
+      },
+      "G1": {
+        "score": "PASS_SIMULATED",
+        "evidence": [
+          "NATIVE_TEL/SCRAMBLE controls defined"
+        ],
+        "caveat": "control execution not done in lab"
+      },
+      "G2": {
+        "score": "PROTOCOL_READY",
+        "evidence": [
+          "A1/A2 predeclared in WP57"
+        ],
+        "caveat": "not executed"
+      },
+      "G4": {
+        "score": "PARTIAL_COMPUTATIONAL",
+        "evidence": [
+          "sequence defined",
+          "checksum frozen",
+          "AF job ready"
+        ],
+        "caveat": "no physical material/QC/SAR"
+      },
+      "G5": {
+        "score": "PARTIAL_PROCESS",
+        "evidence": [
+          "prereg template",
+          "CI dry-run workflow"
+        ],
+        "caveat": "no signed prereg, no replication, no deposition"
+      },
+      "real_experimental": "NOT_TESTED"
+    },
+    {
+      "id": "C1_graft_GGGGG",
+      "type": "internal",
+      "status": "COMPUTATIONAL_ONLY",
+      "P6": {
+        "score": "WEAK_COMPUTATIONAL",
+        "evidence": [
+          "graft model",
+          "30ps MD drift 9.66A last"
+        ],
+        "caveat": "ordering/holding risk; no binding"
+      },
+      "P12": {
+        "score": "FAIL_SIMULATED",
+        "evidence": [
+          "kd_sim=25.0uM",
+          "orth_sim=30.0uM",
+          "K78E_fold_sim=1.5"
+        ],
+        "caveat": "SYNTHETIC DATA - no real binding"
+      },
+      "P11": {
+        "score": "FAIL_SIMULATED",
+        "evidence": [
+          "stim_inhib_sim=4.73%",
+          "basal_sim=3.72%"
+        ],
+        "caveat": "SYNTHETIC DATA - no real function"
+      },
+      "P13": {
+        "score": "FAIL_SIMULATED",
+        "evidence": [
+          "A1=fail",
+          "A2=fail",
+          "two_chase=fail"
+        ],
+        "caveat": "SYNTHETIC DATA - no real mechanism"
+      },
+      "P15": {
+        "score": "NOT_SOLVED",
+        "evidence": [
+          "no validated therapeutic evidence"
+        ],
+        "caveat": "screening candidate only; no drug/cure claim"
+      },
+      "G1": {
+        "score": "PASS_SIMULATED",
+        "evidence": [
+          "NATIVE_TEL/SCRAMBLE controls defined"
+        ],
+        "caveat": "control execution not done in lab"
+      },
+      "G2": {
+        "score": "PROTOCOL_READY",
+        "evidence": [
+          "A1/A2 predeclared in WP57"
+        ],
+        "caveat": "not executed"
+      },
+      "G4": {
+        "score": "PARTIAL_COMPUTATIONAL",
+        "evidence": [
+          "sequence defined",
+          "checksum frozen",
+          "AF job ready"
+        ],
+        "caveat": "no physical material/QC/SAR"
+      },
+      "G5": {
+        "score": "PARTIAL_PROCESS",
+        "evidence": [
+          "prereg template",
+          "CI dry-run workflow"
+        ],
+        "caveat": "no signed prereg, no replication, no deposition"
+      },
+      "real_experimental": "NOT_TESTED"
+    },
+    {
+      "id": "C5_cyc_disulfide_GGGGG",
+      "type": "internal",
+      "status": "CHEMISTRY_UNVALIDATED",
+      "P6": {
+        "score": "FAIL_UNVALIDATED_CHEMISTRY",
+        "evidence": [
+          "RDKit embed only"
+        ],
+        "caveat": "CYX/Amber templating failed; no validated cyclic model"
+      },
+      "P12": {
+        "score": "NOT_TESTED",
+        "evidence": [],
+        "caveat": "no simulated row; no real binding"
+      },
+      "P11": {
+        "score": "NOT_TESTED",
+        "evidence": [],
+        "caveat": "no simulated row; no real function"
+      },
+      "P13": {
+        "score": "NOT_TESTED",
+        "evidence": [],
+        "caveat": "no simulated row; no real mechanism"
+      },
+      "P15": {
+        "score": "NOT_SOLVED",
+        "evidence": [
+          "no validated therapeutic evidence"
+        ],
+        "caveat": "screening candidate only; no drug/cure claim"
+      },
+      "G1": {
+        "score": "NOT_TESTED",
+        "evidence": [
+          "NATIVE_TEL/SCRAMBLE controls defined"
+        ],
+        "caveat": "control execution not done in lab"
+      },
+      "G2": {
+        "score": "PROTOCOL_READY",
+        "evidence": [
+          "A1/A2 predeclared in WP57"
+        ],
+        "caveat": "not executed"
+      },
+      "G4": {
+        "score": "PARTIAL_COMPUTATIONAL",
+        "evidence": [
+          "sequence defined",
+          "checksum frozen",
+          "AF job ready"
+        ],
+        "caveat": "no physical material/QC/SAR"
+      },
+      "G5": {
+        "score": "PARTIAL_PROCESS",
+        "evidence": [
+          "prereg template",
+          "CI dry-run workflow"
+        ],
+        "caveat": "no signed prereg, no replication, no deposition"
+      },
+      "real_experimental": "NOT_TESTED"
+    },
+    {
+      "id": "NATIVE_TEL_positive_control",
+      "type": "internal",
+      "status": "CONTROL_NOT_TESTED",
+      "P6": {
+        "score": "N/A_CONTROL",
+        "evidence": [
+          "control sequence"
+        ],
+        "caveat": "not a P6 scaffold candidate"
+      },
+      "P12": {
+        "score": "PASS_SIMULATED",
+        "evidence": [
+          "kd_sim=0.8uM",
+          "orth_sim=0.9uM",
+          "K78E_fold_sim=10.0"
+        ],
+        "caveat": "SYNTHETIC DATA - no real binding"
+      },
+      "P11": {
+        "score": "PASS_SIMULATED",
+        "evidence": [
+          "stim_inhib_sim=60.0%",
+          "basal_sim=3.0%"
+        ],
+        "caveat": "SYNTHETIC DATA - no real function"
+      },
+      "P13": {
+        "score": "PASS_SIMULATED",
+        "evidence": [
+          "A1=pass",
+          "A2=pass",
+          "two_chase=pass"
+        ],
+        "caveat": "SYNTHETIC DATA - no real mechanism"
+      },
+      "P15": {
+        "score": "NOT_SOLVED",
+        "evidence": [
+          "no validated therapeutic evidence"
+        ],
+        "caveat": "screening candidate only; no drug/cure claim"
+      },
+      "G1": {
+        "score": "PASS_SIMULATED",
+        "evidence": [
+          "NATIVE_TEL/SCRAMBLE controls defined"
+        ],
+        "caveat": "control execution not done in lab"
+      },
+      "G2": {
+        "score": "PROTOCOL_READY",
+        "evidence": [
+          "A1/A2 predeclared in WP57"
+        ],
+        "caveat": "not executed"
+      },
+      "G4": {
+        "score": "PARTIAL_COMPUTATIONAL",
+        "evidence": [
+          "sequence defined",
+          "checksum frozen",
+          "AF job ready"
+        ],
+        "caveat": "no physical material/QC/SAR"
+      },
+      "G5": {
+        "score": "PARTIAL_PROCESS",
+        "evidence": [
+          "prereg template",
+          "CI dry-run workflow"
+        ],
+        "caveat": "no signed prereg, no replication, no deposition"
+      },
+      "real_experimental": "NOT_TESTED"
+    },
+    {
+      "id": "SCRAMBLE_negative_control",
+      "type": "internal",
+      "status": "CONTROL_NOT_TESTED",
+      "P6": {
+        "score": "N/A_CONTROL",
+        "evidence": [
+          "control sequence"
+        ],
+        "caveat": "not a P6 scaffold candidate"
+      },
+      "P12": {
+        "score": "FAIL_SIMULATED",
+        "evidence": [
+          "kd_sim=200.0uM",
+          "orth_sim=250.0uM",
+          "K78E_fold_sim=1.0"
+        ],
+        "caveat": "SYNTHETIC DATA - no real binding"
+      },
+      "P11": {
+        "score": "FAIL_SIMULATED",
+        "evidence": [
+          "stim_inhib_sim=2.0%",
+          "basal_sim=1.0%"
+        ],
+        "caveat": "SYNTHETIC DATA - no real function"
+      },
+      "P13": {
+        "score": "FAIL_SIMULATED",
+        "evidence": [
+          "A1=fail",
+          "A2=fail",
+          "two_chase=fail"
+        ],
+        "caveat": "SYNTHETIC DATA - no real mechanism"
+      },
+      "P15": {
+        "score": "NOT_SOLVED",
+        "evidence": [
+          "no validated therapeutic evidence"
+        ],
+        "caveat": "screening candidate only; no drug/cure claim"
+      },
+      "G1": {
+        "score": "PASS_SIMULATED",
+        "evidence": [
+          "NATIVE_TEL/SCRAMBLE controls defined"
+        ],
+        "caveat": "control execution not done in lab"
+      },
+      "G2": {
+        "score": "PROTOCOL_READY",
+        "evidence": [
+          "A1/A2 predeclared in WP57"
+        ],
+        "caveat": "not executed"
+      },
+      "G4": {
+        "score": "PARTIAL_COMPUTATIONAL",
+        "evidence": [
+          "sequence defined",
+          "checksum frozen",
+          "AF job ready"
+        ],
+        "caveat": "no physical material/QC/SAR"
+      },
+      "G5": {
+        "score": "PARTIAL_PROCESS",
+        "evidence": [
+          "prereg template",
+          "CI dry-run workflow"
+        ],
+        "caveat": "no signed prereg, no replication, no deposition"
+      },
+      "real_experimental": "NOT_TESTED"
+    },
+    {
+      "name": "C10_disulfide_staple",
+      "type": "internal_designed",
+      "status": "COMPUTATIONAL_ONLY",
+      "real_experimental": "NOT_TESTED",
+      "simulated": "WP61_SYNTHETIC_ONLY",
+      "gaps": {
+        "P6": {
+          "verdict": "PARTIAL_COMPUTATIONAL",
+          "detail": "Designed i,i+4 disulfide staple (G301C/G305C) on C1 graft. Minimized model E=236 kcal/mol. 20ps implicit MD mean/max/last 5.005/6.029/6.029 A (improved vs C1 9.66 A last, still drifting).",
+          "blocking": "AF-Multimer/external design + expression/QC + binding; disulfide redox stability."
+        },
+        "P12": {
+          "verdict": "FAIL_SIMULATED",
+          "detail": "WP61 synthetic: kd 8.0 uM, orth 9.5 uM, K78E fold 3.5 < 5.0 threshold.",
+          "blocking": "Real binding assay; redesign for specificity."
+        },
+        "P11": {
+          "verdict": "FAIL_SIMULATED",
+          "detail": "WP61 synthetic: stim 12.18%, basal 4.99% -> FAIL.",
+          "blocking": "Real TRAP/direct extension."
+        },
+        "P13": {
+          "verdict": "FAIL_SIMULATED",
+          "detail": "WP61 synthetic: A1/A2/two-chase all FAIL.",
+          "blocking": "Preregistered bench kinetics."
+        },
+        "P15": {
+          "verdict": "NOT_SOLVED",
+          "detail": "Not a validated TEL-patch small molecule; unvalidated peptide.",
+          "blocking": "Different validated modality + evidence chain."
+        },
+        "G1": {
+          "verdict": "N_A",
+          "detail": "",
+          "blocking": "N/A"
+        },
+        "G2": {
+          "verdict": "N_A",
+          "detail": "",
+          "blocking": "Bench execution"
+        },
+        "G3": {
+          "verdict": "N_A",
+          "detail": "",
+          "blocking": "None"
+        },
+        "G4": {
+          "verdict": "NOT_SOLVED",
+          "detail": "No synthesized/QC material.",
+          "blocking": "Make/QC/test."
+        },
+        "G5": {
+          "verdict": "NOT_SOLVED",
+          "detail": "No prereg/replication.",
+          "blocking": "Prereg/replicate."
+        }
+      }
+    }
+  ],
+  "external": [
+    {
+      "id": "EXT_IMETELSTAT_GRN163L",
+      "type": "external",
+      "status": "EXTERNAL_CLINICAL_REFERENCE",
+      "P6": {
+        "score": "N/A",
+        "evidence": [
+          "Best validated clinical telomerase-targeting therapeutic; directly inhibits telomerase by binding hTR template. Different target/site than TEL-patch recruitment interface."
+        ],
+        "caveat": "Not a TEL-patch/TEN recruitment inhibitor; hematologic toxicity; disease-specific indication; not a cure; sequence alone is not the active drug product."
+      },
+      "P12": {
+        "score": "N/A",
+        "evidence": [
+          "Best validated clinical telomerase-targeting therapeutic; directly inhibits telomerase by binding hTR template. Different target/site than TEL-patch recruitment interface."
+        ],
+        "caveat": "Not a TEL-patch/TEN recruitment inhibitor; hematologic toxicity; disease-specific indication; not a cure; sequence alone is not the active drug product."
+      },
+      "P11": {
+        "score": "BENCHMARK_ONLY",
+        "evidence": [
+          "Best validated clinical telomerase-targeting therapeutic; directly inhibits telomerase by binding hTR template. Different target/site than TEL-patch recruitment interface."
+        ],
+        "caveat": "Not a TEL-patch/TEN recruitment inhibitor; hematologic toxicity; disease-specific indication; not a cure; sequence alone is not the active drug product."
+      },
+      "P13": {
+        "score": "N/A",
+        "evidence": [
+          "Best validated clinical telomerase-targeting therapeutic; directly inhibits telomerase by binding hTR template. Different target/site than TEL-patch recruitment interface."
+        ],
+        "caveat": "Not a TEL-patch/TEN recruitment inhibitor; hematologic toxicity; disease-specific indication; not a cure; sequence alone is not the active drug product."
+      },
+      "P15": {
+        "score": "CLINICAL_BENCHMARK",
+        "evidence": [
+          "Best validated clinical telomerase-targeting therapeutic; directly inhibits telomerase by binding hTR template. Different target/site than TEL-patch recruitment interface."
+        ],
+        "caveat": "Not a TEL-patch/TEN recruitment inhibitor; hematologic toxicity; disease-specific indication; not a cure; sequence alone is not the active drug product."
+      },
+      "G1": {
+        "score": "N/A",
+        "evidence": [
+          "Best validated clinical telomerase-targeting therapeutic; directly inhibits telomerase by binding hTR template. Different target/site than TEL-patch recruitment interface."
+        ],
+        "caveat": "Not a TEL-patch/TEN recruitment inhibitor; hematologic toxicity; disease-specific indication; not a cure; sequence alone is not the active drug product."
+      },
+      "G2": {
+        "score": "N/A",
+        "evidence": [
+          "Best validated clinical telomerase-targeting therapeutic; directly inhibits telomerase by binding hTR template. Different target/site than TEL-patch recruitment interface."
+        ],
+        "caveat": "Not a TEL-patch/TEN recruitment inhibitor; hematologic toxicity; disease-specific indication; not a cure; sequence alone is not the active drug product."
+      },
+      "G4": {
+        "score": "N/A",
+        "evidence": [],
+        "caveat": "external reference"
+      },
+      "G5": {
+        "score": "N/A",
+        "evidence": [],
+        "caveat": "external reference"
+      },
+      "real_experimental": "EXTERNAL_REFERENCE_ONLY"
+    },
+    {
+      "id": "EXT_BIBR1532",
+      "type": "external",
+      "status": "EXTERNAL_PRECLINICAL_REFERENCE",
+      "P6": {
+        "score": "N/A",
+        "evidence": [
+          "Best-characterized direct small-molecule telomerase enzymatic inhibitor; useful negative/orthogonal benchmark for TEL-patch recruitment hypothesis (wrong site)."
+        ],
+        "caveat": "Binds hTERT FVYL pocket, not TPP1 TEL-patch/TEN recruitment interface; poor drug-like/solubility properties noted historically; not a TEL-patch recruitment solution."
+      },
+      "P12": {
+        "score": "N/A",
+        "evidence": [
+          "Best-characterized direct small-molecule telomerase enzymatic inhibitor; useful negative/orthogonal benchmark for TEL-patch recruitment hypothesis (wrong site)."
+        ],
+        "caveat": "Binds hTERT FVYL pocket, not TPP1 TEL-patch/TEN recruitment interface; poor drug-like/solubility properties noted historically; not a TEL-patch recruitment solution."
+      },
+      "P11": {
+        "score": "BENCHMARK_ONLY",
+        "evidence": [
+          "Best-characterized direct small-molecule telomerase enzymatic inhibitor; useful negative/orthogonal benchmark for TEL-patch recruitment hypothesis (wrong site)."
+        ],
+        "caveat": "Binds hTERT FVYL pocket, not TPP1 TEL-patch/TEN recruitment interface; poor drug-like/solubility properties noted historically; not a TEL-patch recruitment solution."
+      },
+      "P13": {
+        "score": "N/A",
+        "evidence": [
+          "Best-characterized direct small-molecule telomerase enzymatic inhibitor; useful negative/orthogonal benchmark for TEL-patch recruitment hypothesis (wrong site)."
+        ],
+        "caveat": "Binds hTERT FVYL pocket, not TPP1 TEL-patch/TEN recruitment interface; poor drug-like/solubility properties noted historically; not a TEL-patch recruitment solution."
+      },
+      "P15": {
+        "score": "PRECLINICAL_BENCHMARK_WRONG_SITE",
+        "evidence": [
+          "Best-characterized direct small-molecule telomerase enzymatic inhibitor; useful negative/orthogonal benchmark for TEL-patch recruitment hypothesis (wrong site)."
+        ],
+        "caveat": "Binds hTERT FVYL pocket, not TPP1 TEL-patch/TEN recruitment interface; poor drug-like/solubility properties noted historically; not a TEL-patch recruitment solution."
+      },
+      "G1": {
+        "score": "N/A",
+        "evidence": [
+          "Best-characterized direct small-molecule telomerase enzymatic inhibitor; useful negative/orthogonal benchmark for TEL-patch recruitment hypothesis (wrong site)."
+        ],
+        "caveat": "Binds hTERT FVYL pocket, not TPP1 TEL-patch/TEN recruitment interface; poor drug-like/solubility properties noted historically; not a TEL-patch recruitment solution."
+      },
+      "G2": {
+        "score": "N/A",
+        "evidence": [
+          "Best-characterized direct small-molecule telomerase enzymatic inhibitor; useful negative/orthogonal benchmark for TEL-patch recruitment hypothesis (wrong site)."
+        ],
+        "caveat": "Binds hTERT FVYL pocket, not TPP1 TEL-patch/TEN recruitment interface; poor drug-like/solubility properties noted historically; not a TEL-patch recruitment solution."
+      },
+      "G4": {
+        "score": "N/A",
+        "evidence": [],
+        "caveat": "external reference"
+      },
+      "G5": {
+        "score": "N/A",
+        "evidence": [],
+        "caveat": "external reference"
+      },
+      "real_experimental": "EXTERNAL_REFERENCE_ONLY"
+    },
+    {
+      "id": "EXT_TPP1_TEL_PATCH_NATIVE",
+      "type": "external",
+      "status": "EXTERNAL_BIOLOGICAL_REFERENCE",
+      "P6": {
+        "score": "REFERENCE_PASS",
+        "evidence": [
+          "Best-validated external biological reference for recruitment interface; defines the target C6/C9 aim to engage/compete with."
+        ],
+        "caveat": "Not a therapeutic candidate; interface is PPI; direct small-molecule targeting challenging."
+      },
+      "P12": {
+        "score": "REFERENCE_SUPPORT",
+        "evidence": [
+          "Best-validated external biological reference for recruitment interface; defines the target C6/C9 aim to engage/compete with."
+        ],
+        "caveat": "Not a therapeutic candidate; interface is PPI; direct small-molecule targeting challenging."
+      },
+      "P11": {
+        "score": "N/A",
+        "evidence": [
+          "Best-validated external biological reference for recruitment interface; defines the target C6/C9 aim to engage/compete with."
+        ],
+        "caveat": "Not a therapeutic candidate; interface is PPI; direct small-molecule targeting challenging."
+      },
+      "P13": {
+        "score": "N/A",
+        "evidence": [
+          "Best-validated external biological reference for recruitment interface; defines the target C6/C9 aim to engage/compete with."
+        ],
+        "caveat": "Not a therapeutic candidate; interface is PPI; direct small-molecule targeting challenging."
+      },
+      "P15": {
+        "score": "N/A",
+        "evidence": [
+          "Best-validated external biological reference for recruitment interface; defines the target C6/C9 aim to engage/compete with."
+        ],
+        "caveat": "Not a therapeutic candidate; interface is PPI; direct small-molecule targeting challenging."
+      },
+      "G1": {
+        "score": "REFERENCE",
+        "evidence": [
+          "Best-validated external biological reference for recruitment interface; defines the target C6/C9 aim to engage/compete with."
+        ],
+        "caveat": "Not a therapeutic candidate; interface is PPI; direct small-molecule targeting challenging."
+      },
+      "G2": {
+        "score": "N/A",
+        "evidence": [
+          "Best-validated external biological reference for recruitment interface; defines the target C6/C9 aim to engage/compete with."
+        ],
+        "caveat": "Not a therapeutic candidate; interface is PPI; direct small-molecule targeting challenging."
+      },
+      "G4": {
+        "score": "N/A",
+        "evidence": [],
+        "caveat": "external reference"
+      },
+      "G5": {
+        "score": "N/A",
+        "evidence": [],
+        "caveat": "external reference"
+      },
+      "real_experimental": "EXTERNAL_REFERENCE_ONLY"
+    },
+    {
+      "id": "EXT_TPP1_OB_DOMINANT_NEGATIVE",
+      "type": "external",
+      "status": "EXTERNAL_LITERATURE_PRECEDENT",
+      "P6": {
+        "score": "N/A",
+        "evidence": [
+          "Best external precedent that disrupting TPP1 recruitment interface can reduce telomerase recruitment/activity in cellular models."
+        ],
+        "caveat": "Construct-level precedent, not an optimized drug; delivery/therapeutic translation unresolved; not the same as C6/C9."
+      },
+      "P12": {
+        "score": "REFERENCE_SUPPORT",
+        "evidence": [
+          "Best external precedent that disrupting TPP1 recruitment interface can reduce telomerase recruitment/activity in cellular models."
+        ],
+        "caveat": "Construct-level precedent, not an optimized drug; delivery/therapeutic translation unresolved; not the same as C6/C9."
+      },
+      "P11": {
+        "score": "REFERENCE_SUPPORT",
+        "evidence": [
+          "Best external precedent that disrupting TPP1 recruitment interface can reduce telomerase recruitment/activity in cellular models."
+        ],
+        "caveat": "Construct-level precedent, not an optimized drug; delivery/therapeutic translation unresolved; not the same as C6/C9."
+      },
+      "P13": {
+        "score": "N/A",
+        "evidence": [
+          "Best external precedent that disrupting TPP1 recruitment interface can reduce telomerase recruitment/activity in cellular models."
+        ],
+        "caveat": "Construct-level precedent, not an optimized drug; delivery/therapeutic translation unresolved; not the same as C6/C9."
+      },
+      "P15": {
+        "score": "N/A",
+        "evidence": [
+          "Best external precedent that disrupting TPP1 recruitment interface can reduce telomerase recruitment/activity in cellular models."
+        ],
+        "caveat": "Construct-level precedent, not an optimized drug; delivery/therapeutic translation unresolved; not the same as C6/C9."
+      },
+      "G1": {
+        "score": "N/A",
+        "evidence": [
+          "Best external precedent that disrupting TPP1 recruitment interface can reduce telomerase recruitment/activity in cellular models."
+        ],
+        "caveat": "Construct-level precedent, not an optimized drug; delivery/therapeutic translation unresolved; not the same as C6/C9."
+      },
+      "G2": {
+        "score": "N/A",
+        "evidence": [
+          "Best external precedent that disrupting TPP1 recruitment interface can reduce telomerase recruitment/activity in cellular models."
+        ],
+        "caveat": "Construct-level precedent, not an optimized drug; delivery/therapeutic translation unresolved; not the same as C6/C9."
+      },
+      "G4": {
+        "score": "N/A",
+        "evidence": [],
+        "caveat": "external reference"
+      },
+      "G5": {
+        "score": "N/A",
+        "evidence": [],
+        "caveat": "external reference"
+      },
+      "real_experimental": "EXTERNAL_REFERENCE_ONLY"
+    },
+    {
+      "id": "EXT_LATRICK_CECH_TWO_CHASE",
+      "type": "external",
+      "status": "EXTERNAL_PROTOCOL_REFERENCE",
+      "P6": {
+        "score": "N/A",
+        "evidence": [
+          "Best external reference for distinguishing processivity/recruitment/retention effects; informs corrected two-chase +/- DNA trap design."
+        ],
+        "caveat": "Protocol reference only; must be adapted and preregistered with independent stalled-population readout."
+      },
+      "P12": {
+        "score": "N/A",
+        "evidence": [
+          "Best external reference for distinguishing processivity/recruitment/retention effects; informs corrected two-chase +/- DNA trap design."
+        ],
+        "caveat": "Protocol reference only; must be adapted and preregistered with independent stalled-population readout."
+      },
+      "P11": {
+        "score": "N/A",
+        "evidence": [
+          "Best external reference for distinguishing processivity/recruitment/retention effects; informs corrected two-chase +/- DNA trap design."
+        ],
+        "caveat": "Protocol reference only; must be adapted and preregistered with independent stalled-population readout."
+      },
+      "P13": {
+        "score": "PROTOCOL_REFERENCE",
+        "evidence": [
+          "Best external reference for distinguishing processivity/recruitment/retention effects; informs corrected two-chase +/- DNA trap design."
+        ],
+        "caveat": "Protocol reference only; must be adapted and preregistered with independent stalled-population readout."
+      },
+      "P15": {
+        "score": "N/A",
+        "evidence": [
+          "Best external reference for distinguishing processivity/recruitment/retention effects; informs corrected two-chase +/- DNA trap design."
+        ],
+        "caveat": "Protocol reference only; must be adapted and preregistered with independent stalled-population readout."
+      },
+      "G1": {
+        "score": "N/A",
+        "evidence": [
+          "Best external reference for distinguishing processivity/recruitment/retention effects; informs corrected two-chase +/- DNA trap design."
+        ],
+        "caveat": "Protocol reference only; must be adapted and preregistered with independent stalled-population readout."
+      },
+      "G2": {
+        "score": "PROTOCOL_REFERENCE",
+        "evidence": [
+          "Best external reference for distinguishing processivity/recruitment/retention effects; informs corrected two-chase +/- DNA trap design."
+        ],
+        "caveat": "Protocol reference only; must be adapted and preregistered with independent stalled-population readout."
+      },
+      "G4": {
+        "score": "N/A",
+        "evidence": [],
+        "caveat": "external reference"
+      },
+      "G5": {
+        "score": "N/A",
+        "evidence": [],
+        "caveat": "external reference"
+      },
+      "real_experimental": "EXTERNAL_REFERENCE_ONLY"
+    }
+  ]
+}
