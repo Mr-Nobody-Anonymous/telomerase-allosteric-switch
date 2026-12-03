@@ -475,16 +475,20 @@ def main() -> int:
     RESULTS["tail_slope"] = tail_slope_checks()
     RESULTS["power"] = power_checks()
 
-    (OUT / "classification_checks.json").write_text(json.dumps(RESULTS, indent=2))
+    json_path = OUT / "classification_checks.json"
+    json_path.write_text(json.dumps(RESULTS, indent=2) + "\n")
+    # Validate canonical artifact - do not rely on truncated stdout.
+    with json_path.open(encoding="utf-8") as fh:
+        validated = json.load(fh)
+    if not isinstance(validated, dict) or set(validated.keys()) != set(RESULTS.keys()):
+        raise SystemExit(f"invalid classification_checks.json: keys={list(validated) if isinstance(validated, dict) else type(validated)}")
+
     with (OUT / "classification_checks.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["section", "item", "value", "note"])
         w.writeheader()
         w.writerows(ROWS)
 
-    print(json.dumps({k: (v if k != "tail_slope" else
-                          {"closed_form_max_abs_error": v["closed_form_max_abs_error"],
-                           "cases": v["cases"][:3]})
-                      for k, v in RESULTS.items()}, indent=2)[:3000])
+    print(f"WROTE {json_path} ({json_path.stat().st_size} bytes); keys={list(validated.keys())}")
     return 0
 
 
