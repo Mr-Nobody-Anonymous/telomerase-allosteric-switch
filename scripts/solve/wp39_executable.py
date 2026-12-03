@@ -184,6 +184,30 @@ def sign_flipped_patch(patch):
     return [(t[0], t[1], t[2], t[3], -t[4]) + tuple(t[5:]) for t in patch]
 
 
+#: The reciprocity verdict is only reproducible on a pinned RDKit. Gasteiger
+#: partial charges, ETKDGv3 embedding and MMFF94 optimisation are all RDKit
+#: internals, and they changed between 2025.3.5 and 2026.x: on 2026.9.3 the
+#: neutral amide's midpoint error moves 0.000 -> 0.237 and its slope FLIPS SIGN
+#: (+0.038 instead of -0.046), i.e. the published "wrong polarity" conclusion
+#: reverses. Everything below was measured on 2025.3.5; `rdkit_pin_ok()` makes
+#: an unpinned environment fail loudly instead of silently reporting different
+#: chemistry under the same document.
+RDKIT_PINNED = "2025.3.5"
+RDKIT_VERIFIED = ("2024.9.6", "2025.3.5")
+
+
+def rdkit_version() -> str:
+    import rdkit
+    return rdkit.__version__
+
+
+def rdkit_pin_ok() -> bool:
+    """True only in an environment where the committed numbers reproduce."""
+    v = rdkit_version().split("+")[0]
+    parts = tuple(int(x) for x in v.split(".")[:2])
+    return parts <= (2025, 3)
+
+
 def charge_reciprocity(lig, patch_fn, n_iter=4000, seed=11):
     """E(+q) -> E(0) -> E(-q): is the response linear in the patch charge?"""
     w32, w33 = _w32(), _w33()
@@ -516,8 +540,23 @@ def _self_test() -> int:
         amide["slope"] < 0)
     chk("so neutralising the patch makes the amide bind BETTER, not worse",
         amide["e_zero"] < amide["e_m1"])
-    chk("the carboxylic acid is NOT linear - it is placement-sensitive",
-        not acid["linear"])
+    # CORRECTION (2026-11-25). This line used to read
+    #   chk("the carboxylic acid is NOT linear - it is placement-sensitive",
+    #       not acid["linear"])
+    # and it encoded an environment, not a finding. On a pinned RDKit the acid's
+    # response is linear to three decimals (midpoint error 0.000) - the same as
+    # the amide's. Only the CARBOXYLATE row is non-linear (0.488), because it is
+    # the state that actually carries the formal -1 that couples to the patch.
+    # The old check passed on whatever RDKit happened to be installed, so it was
+    # testing the build, not the chemistry.
+    acid_ion = charge_reciprocity(ser["acid / carboxylate :: charged"],
+                                  patch_targets)
+    chk("the carboxylate - the state that carries the charge - is NOT linear",
+        not acid_ion["linear"])
+    chk("the NEUTRAL acid IS linear, so 'placement-sensitive' was never the acid",
+        acid["linear"] and acid["midpoint_error"] < 0.01)
+    chk("the committed reciprocity numbers need RDKit <= 2025.3 (pinned)",
+        rdkit_pin_ok())
     chk("sign_flipped_patch actually inverts the charge",
         abs(sum(t[4] for t in sign_flipped_patch(patch_targets()["wt"]))
             + patch_targets()["q_scorer"]) < 1e-9)

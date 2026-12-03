@@ -1,0 +1,115 @@
+{
+ "warning": "External literature references; not experimentally validated by this repo. Computational/simulated tests only.",
+ "candidates": [
+  {
+   "id": "EXT_IMETELSTAT_GRN163L",
+   "gap_best_for": [
+    "P15",
+    "P11_benchmark",
+    "G1_assay_benchmark"
+   ],
+   "class": "Oligonucleotide telomerase inhibitor (hTR template antagonist)",
+   "modality": "13-mer N3'-P5' thio-phosphoramidate oligonucleotide, 5' palmitoyl",
+   "sequence_or_smiles": "TAGGGTTAGACAA (nucleobase sequence; chemical backbone/modification required for activity)",
+   "provenance": [
+    "Lennox et al. Clin Transl Sci 2024 (mechanism/review)",
+    "FDA approval for LR-MDS with transfusion-dependent anemia (2024)"
+   ],
+   "rationale": "Best validated clinical telomerase-targeting therapeutic; directly inhibits telomerase by binding hTR template. Different target/site than TEL-patch recruitment interface.",
+   "caveats": "Not a TEL-patch/TEN recruitment inhibitor; hematologic toxicity; disease-specific indication; not a cure; sequence alone is not the active drug product.",
+   "status": "EXTERNAL_CLINICAL_REFERENCE",
+   "sha256_16": "cf6f69bd11c34beb"
+  },
+  {
+   "id": "EXT_BIBR1532",
+   "gap_best_for": [
+    "P15_benchmark",
+    "P11_benchmark"
+   ],
+   "class": "Small-molecule telomerase inhibitor (hTERT catalytic site, FVYL pocket)",
+   "modality": "Small molecule",
+   "sequence_or_smiles": "CC(/C=C(\\C(=O)Nc1ccccc1C(=O)O)c2ccc3ccccc3c2)C",
+   "provenance": [
+    "Pascolo et al./Damm et al. early reports; Guterres & Villanueva 2020; Sekaran et al. Nat Chem Biol 2026 cryo-EM structures (BIBR1532 binding)"
+   ],
+   "rationale": "Best-characterized direct small-molecule telomerase enzymatic inhibitor; useful negative/orthogonal benchmark for TEL-patch recruitment hypothesis (wrong site).",
+   "caveats": "Binds hTERT FVYL pocket, not TPP1 TEL-patch/TEN recruitment interface; poor drug-like/solubility properties noted historically; not a TEL-patch recruitment solution.",
+   "status": "EXTERNAL_PRECLINICAL_REFERENCE",
+   "sha256_16": "14dcf77817c94545"
+  },
+  {
+   "id": "EXT_TPP1_TEL_PATCH_NATIVE",
+   "gap_best_for": [
+    "P6_reference",
+    "P12_reference",
+    "G1_reference"
+   ],
+   "class": "Native TPP1 TEL-patch interface (biological reference)",
+   "modality": "Protein-protein interface",
+   "sequence_or_smiles": "TPP1 OB/TEL-patch (E168/E169/E171/E215/L210 region) interacting with TERT TEN (K78/R132 etc.)",
+   "provenance": [
+    "Nandakumar et al. Nature 2012; Zhong et al. Cell 2012; Schmidt et al. Genes Dev 2014; Grill et al. 2018; Sekne et al. Science 2022 7TRE context"
+   ],
+   "rationale": "Best-validated external biological reference for recruitment interface; defines the target C6/C9 aim to engage/compete with.",
+   "caveats": "Not a therapeutic candidate; interface is PPI; direct small-molecule targeting challenging.",
+   "status": "EXTERNAL_BIOLOGICAL_REFERENCE",
+   "sha256_16": "fed8a75bb6635e11"
+  },
+  {
+   "id": "EXT_TPP1_OB_DOMINANT_NEGATIVE",
+   "gap_best_for": [
+    "P11_reference",
+    "P12_reference",
+    "P13_reference"
+   ],
+   "class": "Dominant-negative/competition TPP1 OB-fold construct (literature precedent)",
+   "modality": "Protein construct / genetic dominant negative",
+   "sequence_or_smiles": "TPP1 OB-fold domain construct (literature; exact construct varies by study)",
+   "provenance": [
+    "Zhong et al. Cell 2012; Zhu et al. 2019 (TPP1 OB inhibits recruitment in lung cancer cells); Bisht et al. Nat Commun 2026 (TPP1 required for telomerase recruitment in vivo)"
+   ],
+   "rationale": "Best external precedent that disrupting TPP1 recruitment interface can reduce telomerase recruitment/activity in cellular models.",
+   "caveats": "Construct-level precedent, not an optimized drug; delivery/therapeutic translation unresolved; not the same as C6/C9.",
+   "status": "EXTERNAL_LITERATURE_PRECEDENT",
+   "sha256_16": "235dca80b0bab077"
+  },
+  {
+   "id": "EXT_LATRICK_CECH_TWO_CHASE",
+   "gap_best_for": [
+    "P13",
+    "G2"
+   ],
+   "class": "Mechanism assay reference (pulse-chase/two-chase processivity)",
+   "modality": "Experimental protocol reference",
+   "sequence_or_smiles": "N/A (protocol reference)",
+   "provenance": [
+    "Latrick & Cech EMBO J 2010; Zaug et al.; repo WP57 protocol package"
+   ],
+   "rationale": "Best external reference for distinguishing processivity/recruitment/retention effects; informs corrected two-chase +/- DNA trap design.",
+   "caveats": "Protocol reference only; must be adapted and preregistered with independent stalled-population readout.",
+   "status": "EXTERNAL_PROTOCOL_REFERENCE",
+   "sha256_16": "87ab9b4f4605d856"
+  },
+  {
+   "id": "EXT_TELODIN_FBW7_PEPTIDE",
+   "gap_best_for": [
+    "P15_in_vivo_precedent",
+    "G4_material_precedent",
+    "P6_in_vivo_precedent"
+   ],
+   "class": "Peptidomimetic TPP1 stabiliser - FBW7 WD40 beta-strand-7 mimetic (TELODIN); blocks stress-induced TPP1 ubiquitination/degradation",
+   "modality": "Synthetic peptide; cell-penetrating TAT47-57 fusion; retro-inverso (all-D) versions reported",
+   "sequence_or_smiles": "SRNGTEET (ST8, minimal 8-mer); YGRKKRRQRRRGSRNGTEETK (YK21, TAT-fused 21-mer)",
+   "provenance": [
+    "Wang L, Chen R, Li G, Wang Z, Liu J, Liang Y, Liu J-P. FBW7 mediates senescence and pulmonary fibrosis through telomere uncapping. Cell Metab 2020;32(5):860-877.e9. doi:10.1016/j.cmet.2020.10.004",
+    "STAR Protoc 2021;2(3):100620 - TIF-assay screen that identified TELODIN; ST8 named as the 8-mer active truncation",
+    "WO2019134574A1 - peptide family, YK21/DYK21/DKY21/ST8 designations",
+    "2026 extensions: hepatic fibrosis (PMID 42873809); hair regeneration (PMID 42663085)"
+   ],
+   "rationale": "The only TPP1-directed modality in this programme's target space with published in-vivo activity, and therefore the material/QC bar a TPP1-directed peptide is actually held to. It acts UPSTREAM of the TEL-patch/TEN interface and in the AGONIST direction (it stabilises TPP1, increasing telomerase recruitment), so it informs P15/G4 without answering the interface question.",
+   "caveats": "NOT a TEL-patch/TEN interface ligand and NOT a test of the interface hypothesis in this repository. Mechanism is TPP1 stabilisation, not interface blockade; direction is pro-recruitment, i.e. opposite to the anti-telomerase goal of P15. In-vivo evidence is mouse and preclinical; there is no oncology indication and it is not a cure. The sequence alone is not the active product (TAT fusion and/or retro-inverso chemistry is part of it). Not in this repo's frozen inventory; never made or measured here.",
+   "status": "EXTERNAL_PRECLINICAL_INVIVO_PRECEDENT",
+   "sha256_16": "f32c32acab6cf188"
+  }
+ ]
+}

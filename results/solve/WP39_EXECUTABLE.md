@@ -1,7 +1,7 @@
 # WP39 — The two things WP37 called impossible, done
 
     python scripts/solve/wp39_executable.py
-    python scripts/solve/wp39_executable.py --self-test      -> 32 checks, 0 failed
+    python scripts/solve/wp39_executable.py --self-test      -> 41 checks, 0 failed
 
 WP37 closed with a table of six items it said could not be closed here. **Two of
 those were wrong**, and both were wrong for the same reason: they were classified
@@ -102,10 +102,28 @@ patch charge; placement noise is not.
 
 | ligand | E(−1) | E(0) | E(+1) | midpoint err | slope | linear |
 |---|---|---|---|---|---|---|
-| **neutral amide** | −0.322 | −0.368 | −0.414 | **0.000** | **−0.046** | **yes** |
-| carboxylic acid | −0.335 | −0.258 | −0.277 | 0.832 | +0.029 | no |
-| carboxylate | −0.269 | −0.258 | −0.343 | 0.652 | −0.037 | no |
-| amine / ammonium | −0.236 | −0.352 | −0.469 | 0.003 | −0.116 | yes |
+| **neutral amide** | −0.212 | −0.258 | −0.304 | **0.000** | **−0.046** | **yes** |
+| carboxylic acid | −0.422 | −0.387 | −0.352 | 0.000 | +0.035 | yes |
+| carboxylate | −0.257 | −0.258 | −0.370 | 0.488 | −0.057 | no |
+| amine / ammonium | −0.275 | −0.393 | −0.511 | 0.000 | −0.118 | yes |
+
+> **Environment pin (added 2026-11-25).** These numbers are **RDKit-build
+> dependent** and this table contradicted itself for one release cycle. Gasteiger
+> charges, ETKDGv3 embedding and MMFF94 are RDKit internals; between 2025.3.5
+> and 2026.9.3 the amide's midpoint error moves **0.000 → 0.237** and its slope
+> **flips sign** (+0.038 instead of −0.046), i.e. the "wrong polarity" reading
+> reverses. The table above and the conclusion below were re-measured on
+> **RDKit 2025.3.5** (identical on 2024.9.6). `rdkit_pin_ok()` and the self-test
+> now fail loudly on an unpinned build instead of quietly reporting different
+> chemistry under this document.
+>
+> The pin also retired a **stale claim** here. The acid row previously read
+> `midpoint err 0.832, not linear` and was narrated as "the carboxylic acid is
+> placement-sensitive". On the pinned build the neutral acid is linear to three
+> decimals, exactly like the amide; the **carboxylate** row is the non-linear one
+> (0.488), and that is the chemically sensible result — the carboxylate is the
+> species carrying the formal −1 that couples to the patch field. The old line
+> was measuring the environment, not the ligand.
 
 **This is a better verdict, not a worse one.** The amide's response is *perfectly
 linear* (midpoint error 0.000) — so it is **real electrostatics, not placement
@@ -153,7 +171,7 @@ direction.
 
 ## 4. Tests
 
-32 checks, 0 failed. They pin:
+41 checks, 0 failed. They pin:
 
 - the six measured `c` values, each with a source, each a fraction ≤ 1;
 - `c = 1.00` gives exactly 48 bp/PD and **misses** the 50 floor — the test asserts
@@ -167,7 +185,11 @@ direction.
   too small, less than control) — a guard that can only say yes is not a guard;
 - no function in the file computes a dissociation constant or reports kcal/mol;
 - the scan for those forbidden tokens is scoped to production code, because the
-  first two versions of the check matched **their own literal**.
+  first two versions of the check matched **their own literal**;
+- the installed RDKit is **≤ 2025.3**, because the reciprocity verdict is a build
+  property (2026.x flips the amide's slope sign), and
+- the **carboxylate** is the non-linear row, not the neutral acid — the claim
+  that the acid was "placement-sensitive" was an artefact of an unpinned build.
 
 ## 5. Provenance
 

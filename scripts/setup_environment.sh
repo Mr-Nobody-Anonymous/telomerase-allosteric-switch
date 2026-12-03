@@ -33,8 +33,8 @@ if [ ! -x "$VENV/bin/python" ] || ! "$VENV/bin/python" -c "import rdkit" 2>/dev/
     python3 -m venv "$VENV"
     "$VENV/bin/pip" install -q --upgrade pip
     "$VENV/bin/pip" install -q \
-        rdkit biopython numpy scipy gemmi pandas matplotlib pytest \
-        requests pyyaml sympy
+        "rdkit==2025.3.5" biopython numpy scipy gemmi pandas matplotlib \
+        pytest requests pyyaml sympy openmm pdbfixer
 fi
 echo "== python: $("$VENV/bin/python" -V), rdkit $("$VENV/bin/python" -c 'import rdkit;print(rdkit.__version__)')"
 

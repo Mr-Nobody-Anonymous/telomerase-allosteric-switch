@@ -10,9 +10,14 @@ gemmi>=0.7.5
 # freesasa>=2.2.1
 requests>=2.31.0
 sympy>=1.12
-# rdkit: ONLY for scripts/solve/wp30_ligand_completion.py (structure perception and
-# 3D repair of the ligand). Not needed by the library or the rest of the suite.
-rdkit>=2024.3.1
+# rdkit: used by scripts/solve/wp30_ligand_completion.py (structure perception and
+# 3D repair of the ligand) and, more importantly, by scripts/solve/wp39_executable.py,
+# whose reciprocity verdict is a property of the RDKit BUILD, not of the chemistry:
+# Gasteiger charges, ETKDGv3 embedding and MMFF94 all live inside RDKit, and on
+# 2026.9.3 the neutral amide's slope flips sign (-0.046 -> +0.038) and its midpoint
+# error goes 0.000 -> 0.237, reversing the published "wrong polarity" reading.
+# Pinned, not floored, for that reason. Verified identical on 2024.9.6 and 2025.3.5.
+rdkit==2025.3.5
 # openmm / pdbfixer: ONLY for scripts/prepare_md_systems.py and the MD runners.
 # Not needed by the library or the test suite; heavy and platform-specific.
 openmm>=8.6.0

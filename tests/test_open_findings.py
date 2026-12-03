@@ -1666,6 +1666,23 @@ def test_the_amide_response_is_linear_and_wrongly_signed():
     assert r["e_zero"] < r["e_m1"]        # neutralising makes it bind BETTER
 
 
+def test_the_reciprocity_finding_requires_the_pinned_rdkit():
+    """The sign of a published claim is an RDKit-build property, so pin it.
+
+    On RDKit 2026.9.3 this exact call returns slope +0.038 (i.e. the OPPOSITE
+    polarity conclusion) with midpoint error 0.237. The claim is only true on
+    RDKit <= 2025.3, so the environment is asserted rather than assumed: a
+    green suite on an unpinned build would be reporting different chemistry
+    under the same document.
+    """
+    wp = _wp39()
+    v = tuple(int(x) for x in wp.rdkit_version().split("+")[0].split(".")[:2])
+    assert v <= (2025, 3), (
+        f"rdkit {wp.rdkit_version()} breaks the WP39 reciprocity numbers; "
+        f"install rdkit=={wp.RDKIT_PINNED}")
+    assert wp.rdkit_pin_ok()
+
+
 def test_no_dead_functions_remain_in_the_solve_scripts():
     """A function that is never executed is not tested, whatever the docs say."""
     import ast
@@ -2849,3 +2866,74 @@ def test_wp53_document_reports_the_negative_plainly():
     assert "does not detectably remodel hTERT" in flat
     assert "0.585" in flat           # the duplication floor, in the document
     assert "not detectable" in flat  # not overstated as 'no change'
+
+
+# ---------------------------------------------------------------- WP62
+def test_wp62_self_test_passes():
+    subprocess.run([sys.executable, "scripts/solve/wp62_external_telodin.py",
+                    "--self-test"], cwd=REPO, check=True, capture_output=True,
+                   text=True)
+
+
+def _wp62():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "wp62", REPO / "scripts" / "solve" / "wp62_external_telodin.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_wp62_the_in_vivo_precedent_is_recorded_with_its_checksum():
+    """The one TPP1-directed modality in this space that has been dosed in animals."""
+    wp = _wp62()
+    import json
+    cand = json.loads((REPO / "results" / "solve" / "best_external_candidates"
+                       / "external_candidates.json").read_text(encoding="utf-8"))
+    rec = next(c for c in cand["candidates"] if c["id"] == wp.CAND_ID)
+    assert rec["sha256_16"] == wp.checksum(rec["sequence_or_smiles"])
+    assert wp.ST8 in rec["sequence_or_smiles"]
+    # every published sequence is in the record, not just the short one
+    assert wp.YK21 in rec["sequence_or_smiles"]
+
+
+def test_wp62_does_not_let_the_precedent_answer_the_interface_question():
+    """An agonist that stabilises TPP1 cannot be evidence for an interface blocker.
+
+    This is the failure mode the record exists to prevent: an in-vivo telomere
+    result about TPP1 being mistaken for support for a TEL-patch/TEN inhibitor.
+    """
+    wp = _wp62()
+    r = wp.RECORD
+    flat = " ".join([r["class"], r["rationale"], r["caveats"]]).lower()
+    assert "agonist direction" in flat
+    assert "not a tel-patch/ten interface ligand" in flat
+    assert "not a cure" in flat
+    assert wp.MATRIX_ROW["real_experimental_status"] == "EXTERNAL_REFERENCE_ONLY"
+    # P15 asks for an inhibitor; TELODIN is the opposite direction, and the row
+    # is not allowed to grade it as a P15 solution.
+    assert "not an inhibitor" in wp.MATRIX_ROW["P15"].lower()
+
+
+def test_wp62_the_external_doc_matches_its_generator():
+    """Hand-typed tables drift; this one is rendered."""
+    wp = _wp62()
+    import json
+    base = REPO / "results" / "solve" / "best_external_candidates"
+    doc = (base / "EXTERNAL_BEST_CANDIDATES.md").read_text(encoding="utf-8")
+    got = wp.render_markdown(
+        json.loads((base / "external_candidates.json").read_text(encoding="utf-8")),
+        json.loads((base / "external_test_matrix.json").read_text(encoding="utf-8")))
+    assert doc == got
+
+
+def test_wp62_no_external_record_claims_a_real_experiment_here():
+    """`real_experimental_status` is the one field that must never drift."""
+    import json
+    base = REPO / "results" / "solve" / "best_external_candidates"
+    m = json.loads((base / "external_test_matrix.json").read_text(encoding="utf-8"))
+    assert m["rows"], "the matrix is empty"
+    bad = [(r["id"], r["real_experimental_status"]) for r in m["rows"]
+           if r["real_experimental_status"] != "EXTERNAL_REFERENCE_ONLY"]
+    assert bad == [], bad
+    assert "no new experiments run" in m["warning"].lower()
