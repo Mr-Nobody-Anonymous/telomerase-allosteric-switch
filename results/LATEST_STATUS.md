@@ -76,6 +76,26 @@ conclusion that was silently environment-dependent.
    that asserts its own `simulated:true` label.
 5. **A false admin claim in this file** (see Repo admin).
 
+## Verification recorded 2026-11-25
+
+| check | where | result |
+|---|---|---|
+| Full suite, local, pinned env | `pytest -q` | **780 passed**, 0 failed (15 min) |
+| `reproduce.yml` / `provenance gate (pinned env)` | GitHub Actions run `47136743439` | **pass** — incl. the `git diff --exit-code` tree-vs-code gate and the full suite in CI |
+| `reproduce.yml` / `simulated dry-run` | same run | **pass** — synthetic harness, `simulated:true` asserted |
+| Frozen inventory | `scripts/validate_frozen_candidates.py` | 11/11 |
+| External matrix | `scripts/solve/wp62_external_telodin.py --self-test` | 39/39, every checksum verifies |
+| WP39 pin + reciprocity | `scripts/solve/wp39_executable.py --self-test` | 41/41 |
+
+CI is green **on a workflow that installs `requirements.txt`**. The first CI run of
+this gate failed the suite for a workflow reason — the job installed a package
+subset that omitted `openmm`/`pdbfixer` — which was the same defect the README
+had just stopped claiming. Fixed in the workflow, not by weakening the test.
+
+Passing tests are not evidence about telomerase. They say the arithmetic and the
+provenance are reproducible, which is a precondition for believing anything here,
+not a substitute for measuring something.
+
 ## Next real milestone
 
 First independently reproducible experimental result: either (a) validated G1/material package with quantitative specific binding for a prioritized candidate, or (b) a clean predeclared negative/refutation.
