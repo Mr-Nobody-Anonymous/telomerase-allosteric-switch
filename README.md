@@ -1,7 +1,7 @@
 # Telomerase Allosteric Switch (`telomerase-allosteric-switch`)
 
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Test Suite](https://img.shields.io/badge/pytest-772%20passed-success.svg)](tests/)
+[![Test Suite](https://img.shields.io/badge/pytest-780%20passed-success.svg)](tests/)
 [![Code Hygiene](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Simulation Engine](https://img.shields.io/badge/OpenMM-8.6.1-orange.svg)](https://openmm.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -9,6 +9,43 @@
 [![Status](https://img.shields.io/badge/Status-Mechanism%20not%20proven-model%20M5-yellow.svg)](results/solve/WP22_RAP_MODEL_V2.md)
 
 **A structural and experimental-evidence audit of how TPP1 stimulates human telomerase repeat-addition processivity — including the record of which claims in this repository failed and why.**
+
+## Latest status (2026-11-25)
+
+See [`results/LATEST_STATUS.md`](results/LATEST_STATUS.md) for the current
+computational/procedural baseline, frozen candidate inventory, evidence gates, and
+explicit experimental blockers.
+
+**No experimental binding, function, mechanism, or therapeutic closure is claimed.
+Nothing in this repository has been synthesised, expressed, or measured in a tube.
+There is no cure here.** Everything below is computation, literature reference, or
+a protocol waiting for hands — and the documents say which is which, per row.
+
+### What changed on 2026-11-25
+
+The suite was **red on a fresh environment (48 failures)**. Every failure is now
+fixed, and two of the fixes matter more than the count:
+
+- **A published conclusion was environment-dependent.** On RDKit 2026.9.3 the WP39
+  charge-reciprocity finding **reverses sign**: the neutral amide returns
+  `slope +0.038`, `linear=False` instead of the published `−0.046`, `linear=True`.
+  It reproduces exactly on RDKit 2024.9.6 and 2025.3.5, so RDKit is now **pinned to
+  2025.3.5** (`requirements.txt`, `pyproject.toml`) and `rdkit_pin_ok()` fails the
+  self-test loudly rather than quietly reporting different chemistry under the
+  same document. See [`WP39`](results/solve/WP39_EXECUTABLE.md).
+- **The pin exposed a stale claim.** The acid row in that table read
+  "placement-sensitive, not linear" (midpoint error 0.832). On the pinned build the
+  neutral acid is linear to three decimals; the **carboxylate** (0.488) is the
+  non-linear row — which is the chemically sensible one, since it carries the
+  formal −1 that couples to the patch field. Corrected in the code and the document.
+- **The only in-vivo precedent in this target space is now recorded** (WP62):
+  **TELODIN**, a FBW7-mimetic peptide that stabilises TPP1 and protects telomeres in
+  mice (Wang et al., *Cell Metab* 2020;32:860–877.e9). It is an honest addition and
+  an honest limit: it acts **upstream of the TEL-patch interface and in the agonist
+  direction**, so it is a material/QC bar and a route — **not** an answer to P15 and
+  **not** evidence for any candidate here.
+- CI consolidated into one [`reproduce.yml`](.github/workflows/reproduce.yml) with a
+  `provenance` gate that fails if the committed JSON/ledger disagree with the code.
 
 ## Start here
 
@@ -142,6 +179,13 @@ misses are the alert library misnaming the reactive group. **P10 stays PARTIAL.*
 K78E/E215K mutant specificity panel.
 
 ## Have we solved all of it? No.
+
+Not close, and the honest distance is the useful part. **Everything in this
+repository is a calculation, a citation, or a protocol.** Nothing has been made and
+nothing has been measured; the distance to a validated molecule runs through a
+synthesizer and a pipette, and no amount of additional compute crosses it. A 20 ps
+implicit-solvent MD probe is not an affinity. A docking score is not a Kd. An
+AlphaFold model is not a structure of anything that exists.
 
 A single generated answer to that question, derived from the artefacts rather than
 from memory: [`results/solve/CLOSURE.md`](results/solve/CLOSURE.md) — **7 of 15
@@ -723,19 +767,43 @@ pip install -e .
 > `pip install -e ".[freesasa]"` (add `--no-build-isolation` and install your platform's
 > Python headers if the build fails).
 >
-> `openmm` and `pdbfixer` in `requirements.txt` are only used by the MD-preparation scripts
-> (`scripts/prepare_md_systems.py`); neither the library nor the test suite imports them.
-> They can be skipped on a lean install.
+> **Correction (2026-11-25).** This note used to say that `openmm` and `pdbfixer` are
+> "only used by the MD-preparation scripts; neither the library nor the test suite
+> imports them", and that they can be skipped on a lean install. **That was false**,
+> and the whole of the 48-failure gap between a documented install and a working
+> one came from it. Two of those tests import `openmm` directly
+> (`test_wp51_measures_a_distribution_not_a_spring` and the restraint test beside it);
+> the remaining ~46 shell out to `scripts/solve/wp*.py --self-test` and need
+> **`rdkit`** — `wp32_physics_scoring.ligand_typed` cannot score a ligand without
+> Gasteiger charges, ETKDGv3 embedding and MMFF94 — plus `openmm`/`pdbfixer` for the
+> MD self-tests. A missing module makes those subprocesses exit non-zero, and the
+> wrapper asserts on the return code instead of skipping, which is the correct
+> behaviour: a self-test that cannot run has not passed. Install the full
+> `requirements.txt`, or use `bash scripts/setup_environment.sh`, which now does.
+>
+> **RDKit is pinned to `2025.3.5` on purpose, not floored.** The WP39 reciprocity
+> verdict is a property of the RDKit build — on 2026.9.3 the published "wrong polarity"
+> finding reverses sign. A floored `rdkit>=2024.3.1` silently produces different
+> chemistry under the same document. If you install a newer RDKit,
+> `scripts/solve/wp39_executable.py --self-test` will tell you so.
 
 ### Reproduce Key Analyses
 
 ```bash
-# 0. The manuscript: verify every number, then rebuild the figures
+# 0. A pinned environment (recommended; reproduces the committed numbers)
+bash scripts/setup_environment.sh          # venv + rdkit==2025.3.5 + openmm + pdbfixer
+
+# 0b. The manuscript: verify every number, then rebuild the figures
 python scripts/mechanism_classification_checks.py   # ~2 s -> classification_checks.json/.csv
 python paper/make_figures.py                        # fig1-fig6, PNG + PDF
 
-# 1. Run full project test suite
+# 1. Run full project test suite  ->  780 collected
 pytest
+
+# 1b. The gates CI runs, by hand
+python scripts/validate_frozen_candidates.py            # 11/11 frozen candidates
+python scripts/solve/wp62_external_telodin.py --self-test   # external matrix in sync
+python scripts/solve/wp39_executable.py --self-test         # RDKit pin + reciprocity
 
 # 2. Run independent SPR kinetic fitting engine on benchmark data
 python scripts/spr_kinetic_analysis.py --input data/benchmarks/spr_independent_benchmark.csv
