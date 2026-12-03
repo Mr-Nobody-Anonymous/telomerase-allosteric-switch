@@ -29,13 +29,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install the pinned environment
+      - name: Install the declared environment
+        # Install requirements.txt, NOT an ad-hoc subset. A subset is how CI went
+        # green-adjacent while a real install was red: it omitted openmm/pdbfixer,
+        # which two tests import directly, and the ~46 self-test subprocesses that
+        # then exited non-zero were reported as test failures rather than as the
+        # environment defect they were. CI must install what the repo tells a user
+        # to install, or it is testing a different repository.
         run: |
           python -m pip install --upgrade pip
-          pip install "rdkit==2025.3.5" biopython numpy scipy gemmi pandas \
-                      matplotlib sympy pytest requests
-      - name: Assert the RDKit pin actually took
-        run: python -c "import rdkit; print('rdkit', rdkit.__version__)"
+          pip install -r requirements.txt
+      - name: Assert the pins and the imports actually took
+        run: |
+          python -c "import rdkit; print('rdkit', rdkit.__version__)"
+          python -c "import openmm; print('openmm', openmm.__version__)"
+          python -c "import pdbfixer, Bio, gemmi, sympy, scipy, numpy; print('imports ok')"
       - name: Validate frozen candidate inventory (checksums + lengths)
         run: python scripts/validate_frozen_candidates.py
       - name: Re-derive mechanism classification checks
@@ -62,7 +70,7 @@ jobs:
       - name: Install deps
         run: |
           python -m pip install --upgrade pip
-          pip install "rdkit==2025.3.5" numpy scipy pandas matplotlib sympy pytest
+          pip install -r requirements.txt
       - name: Run the simulated closure harness
         run: python results/solve/wp61_simulated_closure/analysis/simulate_and_evaluate.py
       - name: The harness must stay labelled simulated
